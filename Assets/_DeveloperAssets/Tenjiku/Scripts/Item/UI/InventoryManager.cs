@@ -90,20 +90,6 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    public void Interact(InputAction.CallbackContext ctx)
-    {
-        if (!ctx.performed || !IsOpenUI) return;
-
-        _cursor.Interact();
-    }
-
-    public void SubInteract(InputAction.CallbackContext ctx)
-    {
-        if (!ctx.performed || !IsOpenUI) return;
-
-        _cursor.SubInteract();
-    }
-
     void OnEnable()
     {
         _player.Inventory.OnGetItem += Draw;

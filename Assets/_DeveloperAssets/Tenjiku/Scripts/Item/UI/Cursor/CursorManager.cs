@@ -72,23 +72,32 @@ public class CursorManager : MonoBehaviour
         ;
     }
 
-    public void Interact()
+    public void Interact(InputAction.CallbackContext ctx)
     {
+        if (!ctx.performed || !_ui.IsOpenUI) return;
+
         if (_ui.IsInventory) _invCursor.Interact();
-        else
-        {
-            if (_ui.Cauldron.IsLack) return;
-            var item = _ui.Cauldron.Craft();
-            _ui.Inventory.AddItem(item);
-        }
     }
 
-    public void SubInteract()
+    public void SubInteract(InputAction.CallbackContext ctx)
     {
+        if (!ctx.performed || !_ui.IsOpenUI) return;
+
         if (_ui.IsInventory)
         {
             _invCursor.Throw();
         }
+    }
+
+    public void Mix(InputAction.CallbackContext ctx)
+    {
+        // íÜífèàóù
+        if (!ctx.performed ||
+            !_ui.IsOpenUI || _ui.IsInventory) return;
+        var vec = ctx.ReadValue<Vector2>();
+
+        // ç¨Ç∫ÇÈä÷êîÇé¿çs
+        _craCursor.Mix(vec);
     }
 
     void UIOpend()

@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class Cauldron : MonoBehaviour
 {
@@ -37,7 +35,6 @@ public class Cauldron : MonoBehaviour
     public PotionItem Craft()
     {
         foreach (var slot in _slot)
-
             slot.SetImage(null, new(1.0f, 1.0f, 1.0f, 1.0f));
 
         // アイテム作成

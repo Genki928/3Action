@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public abstract class CursorBase : MonoBehaviour
 {
     // ----- フィールド ----- //
-    protected InventoryManager _ui;
+    [SerializeField] protected InventoryManager _ui;
     protected ItemSlot _selectSlot;
     bool _active = true;
 
