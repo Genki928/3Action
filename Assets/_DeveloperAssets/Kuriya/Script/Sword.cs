@@ -27,6 +27,8 @@ public class Sword : DamageCollisionBase
 
     PlayerController _controller;
 
+    [SerializeField] AudioClip _swingSound;
+
     public void Init(PlayerController player, Vector3 direction)
     {
         _playerController = player;
@@ -49,6 +51,8 @@ public class Sword : DamageCollisionBase
     protected new void Start()
     {
         base.Start();
+
+        SoundManager.Instance.PlaySE(_swingSound);
 
         _damage = _playerController.AttackPower;
     }

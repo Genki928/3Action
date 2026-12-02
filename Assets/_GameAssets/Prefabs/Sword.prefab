@@ -105,12 +105,14 @@ MonoBehaviour:
   _damage: 0
   _duration: 0
   _speed: 0
+  _ability: []
   _rotateAngle: 180
   _rotateSpeed: 720
   _radius: 1
   _mirrorRightToLeft: 0
   _knockBackPower: 5
   _knockBackDuration: 0.2
+  _swingSound: {fileID: 8300000, guid: ba37494a4cbaad642ae0eed3b1056bf4, type: 3}
 --- !u!114 &-309187750396468723
 MonoBehaviour:
   m_ObjectHideFlags: 0

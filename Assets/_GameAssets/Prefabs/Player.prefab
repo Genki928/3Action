@@ -61,6 +61,11 @@ MonoBehaviour:
   INTERACT_RANGE: 2
   _attacker: {fileID: 2406590263736688779}
   _anim: {fileID: 7554095805665473261}
+  inventory: {fileID: 0}
+  ATTACK_POWER: 1
+  _potion: {fileID: 0}
+  BushClip: {fileID: 8300000, guid: 12cf92a76cbd0b4458aeceb7744e374b, type: 3}
+  MoveClip: {fileID: 8300000, guid: 5f6619e13815bd743a4c7fa492c1c6d6, type: 3}
 --- !u!114 &7554095805665473261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,6 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _defaultAttackCollision: {fileID: 1956611048831083307, guid: 3c60084071891834c9e10db3c19234ab, type: 3}
+  _attackDistance: 1
 --- !u!114 &1976567967024273714
 MonoBehaviour:
   m_ObjectHideFlags: 0

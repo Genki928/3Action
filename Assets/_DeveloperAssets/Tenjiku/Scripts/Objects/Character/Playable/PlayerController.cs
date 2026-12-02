@@ -36,6 +36,10 @@ public class PlayerController : CharacterBase
     [SerializeField] int ATTACK_POWER = 1;
     [SerializeField] PotionObj _potion;
 
+    [Header("▼ Sound")]
+    [SerializeField] AudioClip BushClip;
+    [SerializeField] AudioClip MoveClip;
+
 
     // --- メソッド --- //
     protected override void Start()
@@ -77,7 +81,12 @@ public class PlayerController : CharacterBase
         // 移動ベクトルの保存
         var vec = ctx.ReadValue<Vector2>();
         _moveVec = new(vec.x, 0.0f, vec.y);
-        if (!(vec.x == 0.0f && vec.y == 0.0f)) _direction = _moveVec;
+        if (!(vec.x == 0.0f && vec.y == 0.0f))
+        {
+            _direction = _moveVec;
+           // if(SoundManager.Instance!=null && MoveClip != null)
+                //SoundManager.Instance.PlaySE(MoveClip);
+        }
 
         // 動いていれば歩行、止まっていればアイドル
         _anim.Play(vec == Vector2.zero ? "Idle" : "Walk");
@@ -107,6 +116,7 @@ public class PlayerController : CharacterBase
             if (bush != null)
             {
                 bush.Interact(_inventory);
+                SoundManager.Instance.PlaySE(BushClip);//ブッシュ壊したときの音
             }
         }
 
