@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,19 +8,13 @@ public class CursorManager : MonoBehaviour
     public InventoryCursor InventoryCursor => _invCursor;
 
     // --- ÉtÉBÅ[ÉãÉh ---
-    [SerializeField] InventoryManager _ui;
     [SerializeField] InventoryCursor _invCursor;
     [SerializeField] CraftCursor _craCursor;
     CursorBase _currentCursor;
-
+    bool _isOpen = false;
+    bool _isInventory = true;
 
     // --- ÉÅÉ\ÉbÉh ---
-    void Awake()
-    {
-        _invCursor.SetUI(_ui);
-        //_craCursor.SetUI(_ui);
-    }
-
     void Start()
     {
         _currentCursor = _invCursor;
@@ -28,11 +23,22 @@ public class CursorManager : MonoBehaviour
         Draw();
     }
 
+    public void SetOpen(bool value)
+    {
+        _isOpen = value;
+        if (!_isOpen)
+        {
+            _currentCursor.UIClosed();
+        }
+    }
+
+    public void SetCategory(bool value) => _isInventory = value;
+
     public void CursorUp(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
 
-        if (_ui.IsInventory) _currentCursor.CursorUp();
+        if (_isInventory && _isOpen) _currentCursor.CursorUp();
         // ï`âÊ
         Draw();
     }
@@ -41,7 +47,7 @@ public class CursorManager : MonoBehaviour
     {
         if (!ctx.performed) return;
 
-        if (_ui.IsInventory) _currentCursor.CursorDown();
+        if (_isInventory && _isOpen) _currentCursor.CursorDown();
 
         // ï`âÊ
         Draw();
@@ -51,7 +57,7 @@ public class CursorManager : MonoBehaviour
     {
         if (!ctx.performed) return;
 
-        if (_ui.IsInventory) _currentCursor.CursorRight();
+        if (_isInventory) _currentCursor.CursorRight();
 
         // ï`âÊ
         Draw();
@@ -61,7 +67,7 @@ public class CursorManager : MonoBehaviour
     {
         if (!ctx.performed) return;
 
-        if (_ui.IsInventory) _currentCursor.CursorLeft();
+        if (_isInventory) _currentCursor.CursorLeft();
 
         // ï`âÊ
         Draw();
@@ -74,16 +80,16 @@ public class CursorManager : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_ui.IsOpenUI) return;
+        if (!ctx.performed || !_isOpen) return;
 
-        if (_ui.IsInventory) _invCursor.Interact();
+        if (_isInventory) _invCursor.Interact();
     }
 
     public void SubInteract(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_ui.IsOpenUI) return;
+        if (!ctx.performed || !_isOpen) return;
 
-        if (_ui.IsInventory)
+        if (_isInventory)
         {
             _invCursor.Throw();
         }
@@ -93,33 +99,20 @@ public class CursorManager : MonoBehaviour
     {
         // íÜífèàóù
         if (!ctx.performed ||
-            !_ui.IsOpenUI || _ui.IsInventory) return;
+            !_isOpen || _isInventory) return;
         var vec = ctx.ReadValue<Vector2>();
 
         // ç¨Ç∫ÇÈä÷êîÇé¿çs
         _craCursor.Mix(vec);
     }
 
-    void UIOpend()
+    void OnEnable()
     {
         ;
     }
 
-    void UIClosed()
-    {
-        // ï`âÊ
-        Draw();
-    }
-
-    void OnEnable()
-    {
-        _ui.OnOpenUI += UIOpend;
-        _ui.OnCloseUI += UIClosed;
-    }
-
     void OnDisable()
     {
-        _ui.OnOpenUI -= UIOpend;
-        _ui.OnCloseUI -= UIClosed;
+        ;
     }
 }

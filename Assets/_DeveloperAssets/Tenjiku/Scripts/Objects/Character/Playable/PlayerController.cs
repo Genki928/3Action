@@ -28,7 +28,7 @@ public class PlayerController : CharacterBase
     [SerializeField] AnimControl _anim;
 
     [Header("▼ Inventory")]
-    [SerializeField] InventoryManager inventory;
+    [SerializeField] InventoryManager _inventoryManager;
     Inventory _inventory = new();
     List<ItemCooltime> _cooltime = new();
 
@@ -100,7 +100,10 @@ public class PlayerController : CharacterBase
     public void Interact(InputAction.CallbackContext ctx)
     {
         // ボタンを押した瞬間の1回だけ処理する
-        if (!ctx.performed || inventory.IsOpenUI || _isPaused) return;
+        if (!ctx.performed || _isPaused) return;
+        var handItem = _inventoryManager.MainhandItem;
+
+        if (handItem == null) return;
 
         // 自分の周り(INTERACT_RANGE の球)にあるものを調べる
         var hits = Physics.OverlapSphere(transform.position, INTERACT_RANGE);
@@ -120,16 +123,13 @@ public class PlayerController : CharacterBase
             }
         }
 
-        if (inventory.MainhandItem.Item == null) return;
-
         bool check = false;
-        var stack = inventory.MainhandItem;
 
-        if (_cooltime.Exists(x => x.Item == stack.Item.Id)) return;
+        if (_cooltime.Exists(x => x.Item == handItem.Item.Id)) return;
 
         // メインハンドに持つアイテムが持つ、実行時におこる処理を実行
         InteractContext ictx = new(this);
-        if (stack is PotionItem potion && potion.ThrowRange > 0.0f)
+        if (handItem is PotionItem potion && potion.ThrowRange > 0.0f)
         {
             // 生成
             Vector3 pos = new(transform.position.x, transform.position.y + 1.0f, transform.position.z);
@@ -138,15 +138,15 @@ public class PlayerController : CharacterBase
             // ベクトル、効果の受け渡し
             var range = potion.ThrowRange;
             Vector3 vec = new(_direction.x * range, 3.0f, _direction.z * range);
-            obj.SetAbility(vec, stack.Ability);
+            obj.SetAbility(vec, handItem.Ability);
 
             // 終了
-            _inventory.RemoveItem(inventory.MainhandIndexOfSlot, 1);
+            _inventory.RemoveItem(_inventoryManager.MainhandIndexOfSlot, 1);
             Inventory.UpdateResultItems();
             return;
         }
 
-        foreach (var ability in stack.Ability)
+        foreach (var ability in handItem.Ability)
         {
             // 実行時効果を持つなら関数を実行
             if (ability is InteractAbility impact)
@@ -159,9 +159,9 @@ public class PlayerController : CharacterBase
         // 使い切りなら減少
         if (check)
         {
-            _cooltime.Add(new(stack.Item.Id, stack.Item.Cooltime));
-            if (stack.Item.Once)
-                _inventory.RemoveItem(inventory.MainhandIndexOfSlot, 1);
+            _cooltime.Add(new(handItem.Item.Id, handItem.Item.Cooltime));
+            if (handItem.Item.Once)
+                _inventory.RemoveItem(_inventoryManager.MainhandIndexOfSlot, 1);
         }
 
         Inventory.UpdateResultItems();

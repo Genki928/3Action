@@ -47,7 +47,7 @@ public class CraftCursor : CursorBase
         ;
     }
 
-    protected override void UIClosed()
+    public override void UIClosed()
     {
         ;
     }

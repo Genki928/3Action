@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 584b3e101c99a54418269d1b3bfbcc7a, type: 3}
   m_Name: Berry
   m_EditorClassIdentifier: 
-  value: 1
+  _abilityName: b
+  _value: 1

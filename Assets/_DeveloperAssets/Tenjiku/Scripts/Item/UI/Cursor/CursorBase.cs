@@ -25,7 +25,7 @@ public abstract class CursorBase : MonoBehaviour
     public abstract void Interact();
 
     /// <summary> UIを閉じた時の処理 </summary>
-    protected abstract void UIClosed();
+    public abstract void UIClosed();
 
     /// <summary> カテゴリを切り替える </summary>
     public virtual void CategoryChange(bool active)
@@ -36,19 +36,14 @@ public abstract class CursorBase : MonoBehaviour
             img.enabled = _active;
     }
 
-    /// <summary> UIの設定 </summary>
-    public void SetUI(InventoryManager ui) => _ui = ui;
-
     // イベント制御
     protected virtual void OnEnable()
     {
-        _ui.OnCloseUI += UIClosed;
         _ui.OnToggleCategory += CategoryChange;
     }
 
     protected virtual void OnDisable()
     {
-        _ui.OnCloseUI -= UIClosed;
         _ui.OnToggleCategory -= CategoryChange;
     }
 }

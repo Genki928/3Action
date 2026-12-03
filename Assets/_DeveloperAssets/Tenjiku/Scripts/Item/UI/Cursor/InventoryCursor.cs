@@ -14,6 +14,8 @@ public class InventoryCursor : CursorBase
     ItemSlot _mainhand;
     int _currentSlotIndex = 0;
 
+    [SerializeField] DisplayName _name;
+    [SerializeField] DisplayLore _lore;
 
     void Start()
     {
@@ -27,8 +29,6 @@ public class InventoryCursor : CursorBase
 
     public override void CursorUp()
     {
-        if (!_ui.IsOpenUI) return;
-
         // ˆÊ’u‚ÌŒvŽZ
         _currentSlotIndex = (_currentSlotIndex - 5 + 15) % 15;
         _currentSlot = SlotList[_currentSlotIndex];
@@ -39,8 +39,6 @@ public class InventoryCursor : CursorBase
 
     public override void CursorDown()
     {
-        if (!_ui.IsOpenUI) return;
-
         // ˆÊ’u‚ÌŒvŽZ
         _currentSlotIndex = (_currentSlotIndex + 5) % 15;
         _currentSlot = SlotList[_currentSlotIndex];
@@ -73,6 +71,8 @@ public class InventoryCursor : CursorBase
 
     void Draw()
     {
+        _name.SetName(SlotList[_currentSlotIndex].Stack?.Item);
+        _lore.SetLore(SlotList[_currentSlotIndex].Stack);
         transform.position = _currentSlot.transform.position;
     }
 
@@ -115,12 +115,7 @@ public class InventoryCursor : CursorBase
         _ui.Draw(_ui.Inventory);
     }
 
-    void UIOpend()
-    {
-        _mainhand = _currentSlot;
-    }
-
-    protected override void UIClosed()
+    public override void UIClosed()
     {
         // ˆÊ’u‚ÌŒvŽZ
         _currentSlotIndex %= 5;
@@ -156,12 +151,10 @@ public class InventoryCursor : CursorBase
     protected override void OnEnable()
     {
         base.OnEnable();
-        _ui.OnOpenUI += UIOpend;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
-        _ui.OnOpenUI -= UIOpend;
     }
 }

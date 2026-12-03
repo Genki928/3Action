@@ -18,22 +18,19 @@ public class Sword : DamageCollisionBase
     static bool s_reverseNext;
 
     Transform _player;
-    PlayerController _playerController;
     Vector3 _attackDirection;
 
     float _currentAngle;
     float _swingSign = 1.0f; // 1: ‰E‚©‚ç¶ / -1: ¶‚©‚ç‰E
     bool _isAttacking;
 
-    PlayerController _controller;
-
     [SerializeField] AudioClip _swingSound;
 
     public void Init(PlayerController player, Vector3 direction)
     {
-        _playerController = player;
         _player = player.transform;
         _attackDirection = direction.normalized;
+        _damage = player.AttackPower;
 
         // U‚é‚½‚Ñ‚ÉŒü‚«‚ğŒğŒİ‚ÉØ‚è‘Ö‚¦‚é
         _swingSign = s_reverseNext ? -1.0f : 1.0f;
@@ -54,7 +51,6 @@ public class Sword : DamageCollisionBase
 
         SoundManager.Instance.PlaySE(_swingSound);
 
-        _damage = _playerController.AttackPower;
     }
 
     void Update()

@@ -2,6 +2,7 @@
 
 public abstract class ItemAbility : ScriptableObject
 {
+    public abstract string AbilityName { get; }
 }
 
 public abstract class InteractAbility : ItemAbility

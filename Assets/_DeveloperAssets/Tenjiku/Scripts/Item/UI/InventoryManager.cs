@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -10,9 +9,7 @@ public class InventoryManager : MonoBehaviour
     public bool IsOpenUI => _isOpen;
     public ItemSlot[] ItemSlot => _itemSlot;
     public Inventory Inventory => _player.Inventory;
-    public InventoryCursor Cursor => _cursor.InventoryCursor;
     public Cauldron Cauldron => _cauldron;
-    public bool IsInventory => _isInventory;
     public int MainhandIndexOfSlot => Array.FindIndex(_itemSlot, x => x == _cursor.InventoryCursor.Mainhand);
     public ItemStack MainhandItem => _cursor.InventoryCursor.Mainhand.Stack;
 
@@ -57,14 +54,17 @@ public class InventoryManager : MonoBehaviour
             inventory.SetActive(!_isOpen);
 
         // カーソルの位置が外れてたら修正
-        if (!_isOpen) OnCloseUI?.Invoke();
-        else
+        if (_isOpen)
         {
-            OnOpenUI?.Invoke();
             OnOpenUIItem?.Invoke(MainhandItem.Item);
         }
+        else
+        {
+            _isInventory = true;
+        }
+        _cursor.SetOpen(_isOpen);
+        _cursor.SetCategory(_isInventory);
 
-        if (!_isInventory) _isInventory = true;
     }
 
     public void CategoryChange(InputAction.CallbackContext ctx)
@@ -72,6 +72,7 @@ public class InventoryManager : MonoBehaviour
         if (!ctx.performed || !_isOpen) return;
 
         _isInventory = !_isInventory;
+        _cursor.SetCategory(_isInventory);
         OnToggleCategory?.Invoke(_isInventory);
     }
 

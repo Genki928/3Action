@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bdc56e9d1640dc419b1011a89f3e586, type: 3}
   m_Name: pw
   m_EditorClassIdentifier: 
+  _abilityName: pw
   _value: 100
   _time: 10
