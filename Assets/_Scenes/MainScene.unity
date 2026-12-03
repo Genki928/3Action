@@ -974,12 +974,12 @@ GameObject:
   m_Component:
   - component: {fileID: 935993318}
   - component: {fileID: 935993317}
-  - component: {fileID: 935993316}
   - component: {fileID: 935993319}
   - component: {fileID: 935993320}
   - component: {fileID: 935993321}
   - component: {fileID: 935993322}
   - component: {fileID: 935993323}
+  - component: {fileID: 935993316}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1047,6 +1047,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _raidTimerLimit: 30
   _exploringTimerLimit: 30
+  _phase: 0
+  MAX_DAY: 3
 --- !u!4 &935993318
 Transform:
   m_ObjectHideFlags: 0

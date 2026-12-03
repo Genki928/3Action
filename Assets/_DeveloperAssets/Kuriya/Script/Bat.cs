@@ -130,8 +130,8 @@ public class BAT : EnemyBase
         vel *= _speedMul;
         vel.y = (GetTargetY() - transform.position.y) * HEIGHT_FOLLOW;
 
-        // 近づいたら突っ込む
-        if (_cooldown <= 0.0f && flat.magnitude < DIVE_TRIGGER_RANGE)
+        // 近づいたら突っ込む(昼は突っ込まない)
+        if (!IsFleeing && _cooldown <= 0.0f && flat.magnitude < DIVE_TRIGGER_RANGE)
         {
             _state = State.Dive;
             _stateTimer = DIVE_MAX_TIME;

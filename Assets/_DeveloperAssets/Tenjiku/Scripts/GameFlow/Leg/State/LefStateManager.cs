@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
 public class LegStateManager : StateManagerBase<LegStateManager, IExploringState>
@@ -15,7 +16,7 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
     // フェーズ
     [SerializeField] float _raidTimerLimit = 0.0f;
     [SerializeField] float _exploringTimerLimit = 0.0f;
-    int _phase = 0;
+    [SerializeField] int _phase = 0;
 
     // --- イベント ---
     public event Action OnExploreStarted;
@@ -32,6 +33,9 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
     public void NotifyRaidFinished() => OnRaidFinished?.Invoke();
     public void NotifyResultStarted() => OnResultStarted?.Invoke();
     public void NotifyResultFinished() => OnResultFinished?.Invoke();
+
+    //定数
+    [SerializeField] int MAX_DAY;
 
     void Start()
     {
@@ -50,6 +54,13 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
     void Update()
     {
         _currentState.Execute(this);
+        
+        if(Phase >= MAX_DAY)
+        {
+            Debug.Log("移行");
+            SceneManager.LoadScene("result");
+        }
+
     }
 
     public void FinishedMessage()
