@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: 200
   _name: "\u5263"
-  _lore: 
+  _lore: sososososososos
   _sprite: {fileID: 21300000, guid: bda42e268cec86e4399af707eb9bfe87, type: 3}
   _material: {fileID: 0}
   _maxCount: 1
   _value: 0
   _cooltime: 0.4
   _once: 0
+  _canMix: 1
   _itemAbility:
   - {fileID: 11400000, guid: 01dd38ab745bbf941b66d002a817c66f, type: 2}

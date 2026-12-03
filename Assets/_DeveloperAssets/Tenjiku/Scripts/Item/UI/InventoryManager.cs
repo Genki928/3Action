@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -33,6 +34,7 @@ public class InventoryManager : MonoBehaviour
     public event Action OnOpenUI;
     public event Action OnCloseUI;
     public event Action<bool> OnToggleCategory;
+    public event Action<Item> OnOpenUIItem;
 
     // --- メソッド --- //
     void Start()
@@ -56,7 +58,11 @@ public class InventoryManager : MonoBehaviour
 
         // カーソルの位置が外れてたら修正
         if (!_isOpen) OnCloseUI?.Invoke();
-        else OnOpenUI?.Invoke();
+        else
+        {
+            OnOpenUI?.Invoke();
+            OnOpenUIItem?.Invoke(MainhandItem.Item);
+        }
 
         if (!_isInventory) _isInventory = true;
     }

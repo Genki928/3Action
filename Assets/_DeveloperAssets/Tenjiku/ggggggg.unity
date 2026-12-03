@@ -972,6 +972,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _raidTimerLimit: 30
   _exploringTimerLimit: 5
+  _phase: 0
+  MAX_DAY: 2
 --- !u!4 &935993318
 Transform:
   m_ObjectHideFlags: 0
@@ -1043,6 +1045,7 @@ GameObject:
   - component: {fileID: 969606686}
   - component: {fileID: 969606688}
   - component: {fileID: 969606687}
+  - component: {fileID: 969606689}
   m_Layer: 5
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -1111,6 +1114,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 969606685}
   m_CullTransparentMesh: 1
+--- !u!114 &969606689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969606685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d95a3c2fec84b746814b8ec94a5261e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _choice: 0
+  _inventoryManager: {fileID: 779726299}
 --- !u!1 &1282818702
 GameObject:
   m_ObjectHideFlags: 0
@@ -1446,6 +1463,7 @@ GameObject:
   - component: {fileID: 1550903500}
   - component: {fileID: 1550903502}
   - component: {fileID: 1550903501}
+  - component: {fileID: 1550903503}
   m_Layer: 5
   m_Name: Text (Legacy) (1)
   m_TagString: Untagged
@@ -1514,6 +1532,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1550903499}
   m_CullTransparentMesh: 1
+--- !u!114 &1550903503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550903499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d95a3c2fec84b746814b8ec94a5261e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _choice: 1
+  _inventoryManager: {fileID: 779726299}
 --- !u!1 &1579453134
 GameObject:
   m_ObjectHideFlags: 0
@@ -1982,7 +2014,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8771232769320032321, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
-      insertIndex: 6
+      insertIndex: -1
       addedObject: {fileID: 42045622}
     - targetCorrespondingSourceObject: {fileID: 8771232769320032321, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
       insertIndex: -1
