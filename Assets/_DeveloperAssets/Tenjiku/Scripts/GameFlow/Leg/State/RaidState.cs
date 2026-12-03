@@ -20,6 +20,7 @@ public class RaidState : ExploringStateBase
 
     public override void Exit(LegStateManager stateManager)
     {
+        stateManager.NotifyRaidFinished();
         Debug.Log("Exit RaidState");
     }
 }
