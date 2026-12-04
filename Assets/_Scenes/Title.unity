@@ -397,7 +397,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   menuItems:
   - type: 0
-    sceneName: MainScene
+    sceneName: StageSelectScene
     text: {fileID: 1086713801}
   - type: 3
     sceneName: 

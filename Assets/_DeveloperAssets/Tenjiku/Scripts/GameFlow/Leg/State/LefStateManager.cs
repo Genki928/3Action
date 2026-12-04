@@ -46,6 +46,9 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
 
         OnRaidFinished += FinishedMessage;
 
+        //ˆË—Š“úİ’è
+        MAX_DAY = GameData.selectedDays;
+
         // ˆ—ŠJn
         StartState(this);
 
