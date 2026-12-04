@@ -32,7 +32,10 @@ public class CursorManager : MonoBehaviour
         }
     }
 
-    public void SetCategory(bool value) => _isInventory = value;
+    public void SetCategory(bool value)
+    {
+        _isInventory = value;
+    }
 
     public void CursorUp(InputAction.CallbackContext ctx)
     {

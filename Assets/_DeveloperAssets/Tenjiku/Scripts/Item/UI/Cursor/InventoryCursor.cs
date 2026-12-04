@@ -13,6 +13,7 @@ public class InventoryCursor : CursorBase
     ItemSlot _currentSlot;
     ItemSlot _mainhand;
     int _currentSlotIndex = 0;
+    int _mainhandSlotIndex = 0;
 
     [SerializeField] DisplayName _name;
     [SerializeField] DisplayLore _lore;
@@ -53,6 +54,7 @@ public class InventoryCursor : CursorBase
         _currentSlotIndex = (_currentSlotIndex / 5 * 5) + (_currentSlotIndex + 1) % 5;
         _currentSlot = SlotList[_currentSlotIndex];
         if (!_ui.IsOpenUI) _mainhand = _currentSlot;
+        if (_currentSlotIndex < 5) _mainhandSlotIndex = _currentSlotIndex;
 
         // 描画
         Draw();
@@ -64,6 +66,7 @@ public class InventoryCursor : CursorBase
         _currentSlotIndex = (_currentSlotIndex / 5 * 5) + (--_currentSlotIndex + 5) % 5;
         _currentSlot = SlotList[_currentSlotIndex];
         if (!_ui.IsOpenUI) _mainhand = _currentSlot;
+        if (_currentSlotIndex < 5) _mainhandSlotIndex = _currentSlotIndex;
 
         // 描画
         Draw();
@@ -118,9 +121,8 @@ public class InventoryCursor : CursorBase
     public override void UIClosed()
     {
         // 位置の計算
-        _currentSlotIndex %= 5;
-        _currentSlot = SlotList[_currentSlotIndex];
-        _mainhand = _currentSlot;
+        _currentSlot = SlotList[_mainhandSlotIndex];
+        _currentSlotIndex = _mainhandSlotIndex;
 
         // 選択中のスロットがあるなら、選択解除
         if (_selectSlot != null)

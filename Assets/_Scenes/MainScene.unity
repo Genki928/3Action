@@ -476,6 +476,10 @@ PrefabInstance:
       propertyPath: _itemPrefab
       value: 
       objectReference: {fileID: 3727085421031681642, guid: 757c5963efc169b45be6a99294c1c02b, type: 3}
+    - target: {fileID: 1846991077691305263, guid: 79c1998ea6936c747860e06b5db104b2, type: 3}
+      propertyPath: _inventoryManager
+      value: 
+      objectReference: {fileID: 779726299}
     - target: {fileID: 2406590263736688779, guid: 79c1998ea6936c747860e06b5db104b2, type: 3}
       propertyPath: attackClip
       value: 
