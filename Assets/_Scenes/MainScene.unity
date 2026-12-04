@@ -1536,6 +1536,9 @@ MonoBehaviour:
   - prefab: {fileID: 1652064762787304387, guid: a573d423ed06ac04a8d8d6d9123f89d9, type: 3}
     weight: 4
     spawnStartDay: 1
+  - prefab: {fileID: 1652064762787304387, guid: 8e6c853608cab6b4e8845295f9c71098, type: 3}
+    weight: 2
+    spawnStartDay: 1
   - prefab: {fileID: 1652064762787304387, guid: 47abbfc79f0d5014394ecc7f4b48e41d, type: 3}
     weight: 1
     spawnStartDay: 2

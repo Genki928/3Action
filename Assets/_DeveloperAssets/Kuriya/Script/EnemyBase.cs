@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,6 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected List<DropItem> _dropItem = new();
     [SerializeField] protected GameObject _deathEffect;
 
-    // --- 共通フィールド ---
     protected CharacterBase _target;
 
     // 実際の移動方向
@@ -27,13 +27,12 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected int MAX_HP = 3;
     [SerializeField] protected int POWER = 1;
 
+    // 攻撃力を外部から参照
+    public int AttackPower => POWER;
+
     [Header("▼ Facing")]
     [SerializeField] protected float FACING_DEADZONE = 0.1f;
-
-    [Tooltip("反対方向への変更を確定するまでの時間")]
     [SerializeField] protected float FACING_CONFIRM_TIME = 0.2f;
-
-    [Tooltip("一度向きを変えたあと、次の反転まで待つ時間")]
     [SerializeField] protected float FACING_HOLD_TIME = 0.3f;
 
     int _facingSign;
@@ -61,7 +60,6 @@ public class EnemyBase : CharacterBase
     static readonly int ColorId =
         Shader.PropertyToID("_Color");
 
-
     // --- 初期化 ---
     protected override void Start()
     {
@@ -76,12 +74,10 @@ public class EnemyBase : CharacterBase
         _phaseManager = FindAnyObjectByType<LegStateManager>();
     }
 
-
     // 昼は逃げる
     protected virtual bool IsFleeing =>
         _phaseManager != null &&
         _phaseManager.State is not RaidState;
-
 
     // --- 逃走時の透明化 ---
     void UpdateFleeFade(float dt)
@@ -112,7 +108,6 @@ public class EnemyBase : CharacterBase
             Destroy(gameObject);
     }
 
-
     // --- 透明度変更 ---
     void SetAlpha(float alpha)
     {
@@ -134,13 +129,11 @@ public class EnemyBase : CharacterBase
         m.SetColor(id, c);
     }
 
-
     // --- 移動処理 ---
     protected virtual void FixedUpdate()
     {
         UpdateFleeFade(Time.fixedDeltaTime);
 
-        // ノックバック中は移動処理を行わない
         if (_isKnockBack)
             return;
 
@@ -150,13 +143,11 @@ public class EnemyBase : CharacterBase
             return;
         }
 
-        // プレイヤーの方向
         Vector3 moveVec =
             _target.transform.position - transform.position;
 
         moveVec.y = 0.0f;
 
-        // 昼はプレイヤーと反対方向へ
         bool fleeing = IsFleeing;
 
         if (fleeing)
@@ -165,14 +156,12 @@ public class EnemyBase : CharacterBase
         if (moveVec.sqrMagnitude > 0.0f)
             moveVec.Normalize();
 
-        // ★ 障害物回避前の方向を保存
-        // スプライトはこの方向を向く
+        // 障害物回避前の方向を向きとして保存
         _facingDirection = moveVec;
 
-        // 障害物を避ける
+        // 障害物回避
         moveVec = AvoidObstacles(moveVec);
 
-        // 移動方向をなめらかに変更
         if (_currentDir == Vector3.zero)
             _currentDir = moveVec;
 
@@ -182,7 +171,6 @@ public class EnemyBase : CharacterBase
             TURN_SPEED * Time.fixedDeltaTime
         );
 
-        // 移動速度
         float speed =
             MOVE_SPEED * (fleeing ? FLEE_SPEED_RATE : 1.0f);
 
@@ -190,10 +178,8 @@ public class EnemyBase : CharacterBase
 
         _rigidbody.linearVelocity = vel;
 
-        // スプライトの向きを更新
         FaceMoveDirection(Time.fixedDeltaTime);
     }
-
 
     // --- ターゲットがいないとき ---
     protected virtual void OnNoTarget()
@@ -204,7 +190,6 @@ public class EnemyBase : CharacterBase
             new Vector3(0, v.y, 0);
     }
 
-
     // --- 最終的な速度 ---
     protected virtual Vector3 ComputeVelocity(Vector3 horizontalVel)
     {
@@ -213,19 +198,14 @@ public class EnemyBase : CharacterBase
         return horizontalVel;
     }
 
-
     // --- 向きの決定 ---
-    // デフォルトは移動意図の方向を向く
-    // 敵ごとにオーバーライドして変更できる
     protected virtual float FacingX => _facingDirection.x;
-
 
     // --- スプライトの向き管理 ---
     protected void FaceMoveDirection(float dt)
     {
         float x = FacingX;
 
-        // 横成分が小さい場合は現在の向きを維持
         if (Mathf.Abs(x) < FACING_DEADZONE)
         {
             _pendingFacingSign = 0;
@@ -235,14 +215,12 @@ public class EnemyBase : CharacterBase
 
         int desiredSign = x > 0f ? 1 : -1;
 
-        // 初回だけは即座に向きを設定
         if (_facingSign == 0)
         {
             ApplyFacing(desiredSign);
             return;
         }
 
-        // 現在と同じ向きなら反転待ちを解除
         if (desiredSign == _facingSign)
         {
             _pendingFacingSign = 0;
@@ -250,28 +228,22 @@ public class EnemyBase : CharacterBase
             return;
         }
 
-        // 反対方向への変更が始まった
         if (_pendingFacingSign != desiredSign)
         {
             _pendingFacingSign = desiredSign;
             _pendingFacingTimer = 0f;
         }
 
-        // 反対方向が続いている時間を計測
         _pendingFacingTimer += dt;
 
-        // 一定時間続かなければ反転しない
         if (_pendingFacingTimer < FACING_CONFIRM_TIME)
             return;
 
-        // 前回の反転から一定時間経っているか確認
         if (Time.time - _lastFlipTime < FACING_HOLD_TIME)
             return;
 
-        // 向きを変更
         ApplyFacing(desiredSign);
     }
-
 
     // --- 実際の反転処理 ---
     void ApplyFacing(int sign)
@@ -281,14 +253,12 @@ public class EnemyBase : CharacterBase
         _pendingFacingTimer = 0f;
         _lastFlipTime = Time.time;
 
-        // AnimControlがある場合
         if (_animControl != null)
         {
             _animControl.SetFlip(sign > 0);
             return;
         }
 
-        // 通常のRendererの場合
         if (_renderer == null)
             return;
 
@@ -299,16 +269,12 @@ public class EnemyBase : CharacterBase
             new Vector2(sign > 0 ? 1 : 0, 0);
     }
 
-
     // --- ダメージ処理 ---
     void OnDamaged()
     {
         if (_health.Value <= 0)
-        {
             OnDefeated();
-        }
     }
-
 
     // --- 撃破処理 ---
     protected virtual void OnDefeated()
@@ -328,13 +294,11 @@ public class EnemyBase : CharacterBase
         Destroy(gameObject);
     }
 
-
     protected virtual void OnDestroy()
     {
         if (_health != null)
             _health.OnDamage -= OnDamaged;
     }
-
 
     // --- 障害物回避 ---
     protected Vector3 AvoidObstacles(Vector3 moveVec)
@@ -391,7 +355,6 @@ public class EnemyBase : CharacterBase
         return Vector3.Lerp(moveVec, side, t).normalized;
     }
 
-
     // --- 衝突処理 ---
     protected virtual void OnCollisionEnter(Collision collision)
     {
@@ -413,7 +376,6 @@ public class EnemyBase : CharacterBase
         }
     }
 }
-
 
 // ==================================================
 // ドロップアイテム
