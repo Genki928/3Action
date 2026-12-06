@@ -45,7 +45,7 @@ public class Sword : DamageCollisionBase
         _currentAngle = 0.0f;
         _isAttacking = true;
     }
-    protected new void Start()
+    protected override void Start()
     {
         base.Start();
 
@@ -53,7 +53,7 @@ public class Sword : DamageCollisionBase
 
     }
 
-    void Update()
+    protected override void Update()
     {
         if (!_isAttacking || _player == null || _isPaused)
             return;
@@ -88,7 +88,8 @@ public class Sword : DamageCollisionBase
 
     void OnTriggerEnter(Collider col)
     {
-        Debug.Log($"Sword hit: {col.name}");
+        if (!col.CompareTag("Player"))
+            Debug.Log($"Sword hit: {col.name}");
 
         if (!_isAttacking || _player == null)
             return;

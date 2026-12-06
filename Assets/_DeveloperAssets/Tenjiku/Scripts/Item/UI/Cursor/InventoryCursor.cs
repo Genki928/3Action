@@ -59,8 +59,11 @@ public class InventoryCursor : CursorBase
         // ˆÊ’u‚ÌŒvŽZ
         _currentSlotIndex = (_currentSlotIndex / 5 * 5) + (_currentSlotIndex + 1) % 5;
         _currentSlot = SlotList[_currentSlotIndex];
-        if (!_ui.IsOpenUI) _mainhand = _currentSlot;
-        if (_currentSlotIndex < 5) _mainhandSlotIndex = _currentSlotIndex;
+        if (!_ui.IsOpenUI || _currentSlotIndex % 5 < 5)
+        {
+            _mainhand = _currentSlot;
+            _mainhandSlotIndex = _currentSlotIndex;
+        }
 
         // •`‰æ
         Draw();
@@ -71,8 +74,11 @@ public class InventoryCursor : CursorBase
         // ˆÊ’u‚ÌŒvŽZ
         _currentSlotIndex = (_currentSlotIndex / 5 * 5) + (--_currentSlotIndex + 5) % 5;
         _currentSlot = SlotList[_currentSlotIndex];
-        if (!_ui.IsOpenUI) _mainhand = _currentSlot;
-        if (_currentSlotIndex < 5) _mainhandSlotIndex = _currentSlotIndex;
+        if (!_ui.IsOpenUI || _currentSlotIndex % 5 < 5)
+        {
+            _mainhand = _currentSlot;
+            _mainhandSlotIndex = _currentSlotIndex;
+        }
 
         // •`‰æ
         Draw();

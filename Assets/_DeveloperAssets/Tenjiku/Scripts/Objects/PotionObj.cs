@@ -19,7 +19,6 @@ public class PotionObj : MonoBehaviour
     {
         _ability = ability;
         var rigidbody = GetComponent<Rigidbody>();
-        Debug.Log(vec);
         rigidbody.linearVelocity = vec;
     }
 }

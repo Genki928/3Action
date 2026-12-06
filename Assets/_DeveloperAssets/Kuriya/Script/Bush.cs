@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-public class Bush : MonoBehaviour
+public class Bush : InteractObj
 {
     [Header("Material")]
     [SerializeField] private MeshRenderer meshRenderer;
@@ -9,17 +9,15 @@ public class Bush : MonoBehaviour
     [SerializeField] private Material collectedMaterial;
     [SerializeField] ItemStack _itemData;
 
-    private bool _isCollected = false;
-
     /// <summary>
     /// 茂みからアイテムを取得する
     /// </summary>
-    public void Interact(Inventory inventory)
+    public override bool Interact()
     {
         // すでに取得していたらreturnで返す
         if (_isCollected)
         {
-            return;
+            return false;
         }
 
         _isCollected = true;
@@ -30,6 +28,9 @@ public class Bush : MonoBehaviour
         // ドロップ
         //inventory.AddItem(new(_itemData));
         ItemGenerator.Instance.ItemGenerate(transform.position, _itemData);
+        //SoundManager.Instance.PlaySE(BushClip);//ブッシュ壊したときの音
+
+        return true;
     }
 
     /// <summary>

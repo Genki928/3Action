@@ -22,7 +22,7 @@ public class PlayerController : CharacterBase
 
     [Header("▼ Interact")]
     [SerializeField] float INTERACT_RANGE = 2.0f; // 木を壊せる距離
-    [SerializeField] PlayerAttacker _attacker;
+    //[SerializeField] PlayerAttacker _attacker;
 
     [Header("▼ Animation")]
     [SerializeField] AnimControl _anim;
@@ -38,8 +38,8 @@ public class PlayerController : CharacterBase
     [SerializeField] PotionObj _potion;
 
     [Header("▼ Sound")]
-    [SerializeField] AudioClip BushClip;
     [SerializeField] AudioClip MoveClip;
+    //[SerializeField] AudioClip BushClip;
 
 
     // --- メソッド --- //
@@ -102,34 +102,23 @@ public class PlayerController : CharacterBase
     {
         // ボタンを押した瞬間の1回だけ処理する
         if (!ctx.performed || _isPaused || _isOpen) return;
-        var handItem = _inventoryManager.MainhandItem;
-
-        if (handItem == null) return;
 
         // 自分の周り(INTERACT_RANGE の球)にあるものを調べる
         var hits = Physics.OverlapSphere(transform.position, INTERACT_RANGE);
         foreach (var hit in hits)
         {
-            // 木(QuadShatter が付いたオブジェクト)なら壊す
-            var tree = hit.GetComponentInParent<QuadShatter>();
-            if (tree != null)
+            if (hit.TryGetComponent<InteractObj>(out var obj))
             {
-                tree.Shatter(transform.position); // プレイヤーから離れる向きに飛び散る
-            }
-            var bush = hit.GetComponentInParent<Bush>();
-            if (bush != null)
-            {
-                bush.Interact(_inventory);
-                SoundManager.Instance.PlaySE(BushClip);//ブッシュ壊したときの音
+                if (obj.Interact())
+                    return;
             }
         }
 
-        bool check = false;
+        // アイテムを持っていない、または、アイテムがクールタイム中なら中断
+        var handItem = _inventoryManager.MainhandItem;
+        if (handItem == null || _cooltime.Exists(x => x.Item == handItem.Item.Id)) return;
 
-        if (_cooltime.Exists(x => x.Item == handItem.Item.Id)) return;
-
-        // メインハンドに持つアイテムが持つ、実行時におこる処理を実行
-        InteractContext ictx = new(this);
+        // 飛距離を持つポーションなら投擲
         if (handItem is PotionItem potion && potion.ThrowRange > 0.0f)
         {
             // 生成
@@ -147,7 +136,12 @@ public class PlayerController : CharacterBase
             return;
         }
 
+        // 実行時効果を持たないなら中断
         if (handItem?.Ability == null) return;
+
+        // メインハンドに持つアイテムが持つ、実行時におこる処理を実行
+        bool check = false;
+        InteractContext ictx = new(this);
         foreach (var ability in handItem.Ability)
         {
             // 実行時効果を持つなら関数を実行

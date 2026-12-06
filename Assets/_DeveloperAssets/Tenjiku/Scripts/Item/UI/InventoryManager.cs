@@ -30,7 +30,6 @@ public class InventoryManager : MonoBehaviour
     bool _isInventory = true;
 
     // --- ƒCƒxƒ“ƒg --- //
-    public event Action OnCloseUI;
     public event Action<bool> OnToggleCategory;
     public event Action<Item> OnOpenUIItem;
 

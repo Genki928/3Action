@@ -4,7 +4,7 @@ public class PlayerAttacker : MonoBehaviour
 {
     [SerializeField] GameObject _defaultAttackCollision;
 
-    [SerializeField] float _attackDistance = 1.0f;
+    //[SerializeField] float _attackDistance = 1.0f;
 
     // Œ»İoŒ»‚µ‚Ä‚¢‚éŒ•
     GameObject _currentSword;

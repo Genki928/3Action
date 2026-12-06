@@ -11,12 +11,12 @@ public class DamageCollisionBase : ObjectBase
     protected Vector3 _vector;
     [SerializeField] protected List<ItemAbility> _ability;
 
-    public void Start()
+    protected virtual void Start()
     {
         _rigidbody = GetComponent<Rigidbody>();
     }
 
-    public void Update()
+    protected virtual void Update()
     {
         if (_isPaused) return;
 
