@@ -18,6 +18,12 @@ public class InventoryCursor : CursorBase
     [SerializeField] DisplayName _name;
     [SerializeField] DisplayLore _lore;
 
+    public void Init(ItemSlot slot)
+    {
+        _currentSlot = slot;
+        _currentSlotIndex = _mainhandSlotIndex;
+    }
+
     void Start()
     {
         // 位置の計算
@@ -72,10 +78,11 @@ public class InventoryCursor : CursorBase
         Draw();
     }
 
-    void Draw()
+    public void Draw()
     {
-        _name.SetName(SlotList[_currentSlotIndex].Stack?.Item);
-        _lore.SetLore(SlotList[_currentSlotIndex].Stack);
+        var stack = SlotList[_currentSlotIndex]?.Stack ?? null;
+        _name.SetName(stack);
+        _lore.SetLore(stack);
         transform.position = _currentSlot.transform.position;
     }
 
@@ -84,6 +91,7 @@ public class InventoryCursor : CursorBase
         // 選択中のスロットがなければ、選択
         if (_selectSlot == null)
         {
+            if (_currentSlot.Stack?.Item == null) return;
             _selectSlot = _currentSlot;
             _selectSlot.SlotSelect();
         }

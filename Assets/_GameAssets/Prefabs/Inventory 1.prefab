@@ -879,6 +879,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bd20b66f98ec824da03b312e9003311, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
 --- !u!1 &5938974720217178503
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1125,8 @@ MonoBehaviour:
   - {fileID: 3228759095004913540}
   _inventoryUI:
   - {fileID: 8740090911464259351}
+  _itemName: {fileID: 2707770947009720249}
+  _itemLore: {fileID: 6134149975912243991}
 --- !u!114 &637552966215180162
 MonoBehaviour:
   m_ObjectHideFlags: 0

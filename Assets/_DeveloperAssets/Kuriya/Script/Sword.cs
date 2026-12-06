@@ -49,7 +49,7 @@ public class Sword : DamageCollisionBase
     {
         base.Start();
 
-        SoundManager.Instance.PlaySE(_swingSound);
+        SoundManager.Instance?.PlaySE(_swingSound);
 
     }
 

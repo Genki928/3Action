@@ -24,11 +24,12 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] ItemSlot[] _itemSlot = new ItemSlot[15];
     [SerializeField] List<GameObject> _hotbarUI = new();
     [SerializeField] List<GameObject> _inventoryUI = new();
+    [SerializeField] DisplayName _itemName;
+    [SerializeField] DisplayLore _itemLore;
     bool _isOpen = false;
     bool _isInventory = true;
 
     // --- イベント --- //
-    public event Action OnOpenUI;
     public event Action OnCloseUI;
     public event Action<bool> OnToggleCategory;
     public event Action<Item> OnOpenUIItem;
@@ -39,6 +40,9 @@ public class InventoryManager : MonoBehaviour
         // 開始時のアイテムを付与
         foreach (var item in _startItem)
             _player.Inventory.AddItem(new(item.Item, item.Count));
+
+        _itemName.SetName(_player.Inventory?.Stack[0] ?? null);
+        _itemLore.SetLore(_player.Inventory?.Stack[0] ?? null);
     }
 
     /// <summary> インベントリのUIを開閉する </summary>
@@ -62,6 +66,7 @@ public class InventoryManager : MonoBehaviour
         {
             _isInventory = true;
         }
+        _player.SetDisplayOpen(_isOpen);
         _cursor.SetOpen(_isOpen);
         _cursor.SetCategory(_isInventory);
 

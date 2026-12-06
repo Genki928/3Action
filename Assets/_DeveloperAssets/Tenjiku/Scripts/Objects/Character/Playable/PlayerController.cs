@@ -31,6 +31,7 @@ public class PlayerController : CharacterBase
     [SerializeField] InventoryManager _inventoryManager;
     Inventory _inventory = new();
     List<ItemCooltime> _cooltime = new();
+    bool _isOpen = false;
 
     [Header("▼ Attack")]
     [SerializeField] int ATTACK_POWER = 1;
@@ -100,7 +101,7 @@ public class PlayerController : CharacterBase
     public void Interact(InputAction.CallbackContext ctx)
     {
         // ボタンを押した瞬間の1回だけ処理する
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || _isOpen) return;
         var handItem = _inventoryManager.MainhandItem;
 
         if (handItem == null) return;
@@ -146,6 +147,7 @@ public class PlayerController : CharacterBase
             return;
         }
 
+        if (handItem?.Ability == null) return;
         foreach (var ability in handItem.Ability)
         {
             // 実行時効果を持つなら関数を実行
@@ -182,6 +184,8 @@ public class PlayerController : CharacterBase
     {
         ItemGenerator.Instance.ItemGenerate(transform.position, stack, 3.0f);
     }
+
+    public void SetDisplayOpen(bool open) => _isOpen = open;
 
     void OnEnable()
     {

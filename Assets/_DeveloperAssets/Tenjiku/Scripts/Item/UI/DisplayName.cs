@@ -3,9 +3,11 @@ using UnityEngine.UI;
 
 public class DisplayName : MonoBehaviour
 {
-    public void SetName(Item item)
+    [SerializeField] PlayerController player;
+
+    public void SetName(ItemStack stack)
     {
         var text = GetComponent<Text>();
-        text.text = item?.Name;
+        text.text = stack?.Item?.Name ?? "";
     }
 }
