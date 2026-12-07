@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 145a8c5155f1b434d928ec5c95a6d6bb, type: 3}
+  m_Name: ZombieBlood
+  m_EditorClassIdentifier: 
+  _id: 103
+  _name: "\u30BE\u30F3\u30D3\u306E\u8840\u6DB2"
+  _lore: 
+  _sprite: {fileID: 6561504861298220501, guid: 32e521260e135174a8072230de83e8af, type: 3}
+  _material: {fileID: 2100000, guid: 57e2218ce17205a42b8dde9d74948212, type: 2}
+  _maxCount: 64
+  _value: 0
+  _cooltime: 2
+  _once: 1
+  _canUse: 1
+  _canMix: 1
+  _itemAbility:
+  - {fileID: 11400000, guid: 7a3b96d46e1043a4cb443bb6266f1fd8, type: 2}

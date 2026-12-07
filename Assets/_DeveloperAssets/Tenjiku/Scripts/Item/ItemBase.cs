@@ -15,6 +15,7 @@ public class Item : ScriptableObject
     public int Value => _value;
     //public List<ItemType> Type => _type;
     public bool Once => _once;
+    public bool CanUse => _canUse;
     public List<ItemAbility> ItemAbility => _itemAbility;
     public float Cooltime => _cooltime;
     public bool CanMix => _canMix;
@@ -33,6 +34,7 @@ public class Item : ScriptableObject
 
     [Header("▼ 効能")]
     [SerializeField] protected bool _once = false;
+    [SerializeField] protected bool _canUse = true;
     [SerializeField] protected bool _canMix = true;
     [SerializeField] protected List<ItemAbility> _itemAbility;  //インタラクト
 }

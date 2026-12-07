@@ -21,6 +21,6 @@ MonoBehaviour:
   _value: 0
   _cooltime: 0.4
   _once: 0
-  _canMix: 1
+  _canMix: 0
   _itemAbility:
   - {fileID: 11400000, guid: 01dd38ab745bbf941b66d002a817c66f, type: 2}

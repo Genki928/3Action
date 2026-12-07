@@ -392,9 +392,10 @@ public class DropItem
     {
         if (UnityEngine.Random.Range(1, 101) < _dropChance)
         {
-            ItemGenerator.Instance.ItemGenerate(
+            ItemGenerator.Instance.ItemDrop(
                 owner.transform.position,
-                new(_stack, _count)
+                new(_stack, _count),
+                0.1f
             );
         }
     }

@@ -50,8 +50,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ad46c1f60a3e348864ce71585ffe09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemPrefab: {fileID: 0}
-  _dropItem: []
+  _dropItem:
+  - _dropChance: 70
+    _stack: {fileID: 11400000, guid: 57bdf8fa3989d34459f0a2d635d142e3, type: 2}
+    _count: 1
+  - _dropChance: 70
+    _stack: {fileID: 11400000, guid: f0921b42d09899c4aaac077ba71a3628, type: 2}
+    _count: 1
+  - _dropChance: 20
+    _stack: {fileID: 11400000, guid: 2d56f1eb89522434bbfa7e797940e8cc, type: 2}
+    _count: 1
+  - _dropChance: 15
+    _stack: {fileID: 11400000, guid: 098826664deb7614fbf035353a0d42ec, type: 2}
+    _count: 1
   _deathEffect: {fileID: 1177370452557509393, guid: 3206d35a761e2ef49b33c882302f3549, type: 3}
   MOVE_SPEED: 2
   KNOCKBACK_POWER: 5
@@ -59,6 +70,7 @@ MonoBehaviour:
   MAX_HP: 3
   POWER: 1
   FACING_DEADZONE: 0.1
+  FACING_CONFIRM_TIME: 0.2
   FACING_HOLD_TIME: 0.3
   OBSTACLE_TAG: object
   AVOID_DISTANCE: 3

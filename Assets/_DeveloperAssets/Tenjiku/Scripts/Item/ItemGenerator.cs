@@ -19,4 +19,11 @@ public class ItemGenerator : MonoBehaviour
         var obj = Instantiate(_prefab, pos, Quaternion.identity);
         obj.Init(stack, cooltime);
     }
+
+    public void ItemDrop(Vector3 ownerPos, ItemStack stack, float randomX, float cooltime = 1.0f)
+    {
+        var x = ownerPos.x + Random.Range(-(Mathf.Abs(randomX)), Mathf.Abs(randomX));
+        Vector2 pos = new(x, ownerPos.y);
+        ItemGenerate(pos, stack, cooltime);
+    }
 }

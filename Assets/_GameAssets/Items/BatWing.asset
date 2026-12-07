@@ -21,5 +21,6 @@ MonoBehaviour:
   _value: 0
   _cooltime: 2
   _once: 0
+  _canUse: 0
   _canMix: 1
   _itemAbility: []
