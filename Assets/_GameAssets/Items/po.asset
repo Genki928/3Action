@@ -17,7 +17,7 @@ MonoBehaviour:
   _lore: 
   _sprite: {fileID: 1754165075074275722, guid: a9b1275860132014cac429a369aec4a5, type: 3}
   _material: {fileID: 0}
-  _maxCount: 1
+  _maxCount: 64
   _value: 0
   _cooltime: 0
   _once: 0
