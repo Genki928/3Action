@@ -101,14 +101,23 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
+    void ChangedInventory()
+    {
+        var stack = _player.Inventory?.Stack[MainhandIndexOfSlot] ?? null;
+        _itemName.SetName(stack);
+        _itemLore.SetLore(stack);
+    }
+
     void OnEnable()
     {
         _player.Inventory.OnGetItem += Draw;
+        _player.OnUseItem += ChangedInventory;
     }
 
     void OnDisable()
     {
         _player.Inventory.OnGetItem -= Draw;
+        _player.OnUseItem -= ChangedInventory;
     }
 }
 

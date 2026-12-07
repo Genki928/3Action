@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -41,6 +42,7 @@ public class PlayerController : CharacterBase
     [SerializeField] AudioClip MoveClip;
     //[SerializeField] AudioClip BushClip;
 
+    public event Action OnUseItem;
 
     // --- メソッド --- //
     protected override void Start()
@@ -136,8 +138,8 @@ public class PlayerController : CharacterBase
             return;
         }
 
-        // 実行時効果を持たないなら中断
-        if (handItem?.Ability == null) return;
+        // 実行時効果を持たない、または、使用不可なら中断
+        if (handItem?.Ability == null || !handItem.Item.CanUse) return;
 
         // メインハンドに持つアイテムが持つ、実行時におこる処理を実行
         bool check = false;
@@ -159,7 +161,7 @@ public class PlayerController : CharacterBase
             if (handItem.Item.Once)
                 _inventory.RemoveItem(_inventoryManager.MainhandIndexOfSlot, 1);
         }
-
+        OnUseItem?.Invoke();
         Inventory.UpdateResultItems();
     }
 

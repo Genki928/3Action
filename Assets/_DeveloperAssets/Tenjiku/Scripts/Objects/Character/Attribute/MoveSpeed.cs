@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public class MoveSpeed : ModifierAttribute<float>
 {
     // --- プロパティ --- //
@@ -11,7 +13,7 @@ public class MoveSpeed : ModifierAttribute<float>
                 total += ef.Value;
 
             // 算出
-            return _currentValue * ((100.0f + total) / 100.0f);
+            return Mathf.Max(0.0f, _currentValue * ((100.0f + total) / 100.0f));
         }
     }
 

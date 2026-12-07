@@ -18,12 +18,6 @@ public class InventoryCursor : CursorBase
     [SerializeField] DisplayName _name;
     [SerializeField] DisplayLore _lore;
 
-    public void Init(ItemSlot slot)
-    {
-        _currentSlot = slot;
-        _currentSlotIndex = _mainhandSlotIndex;
-    }
-
     void Start()
     {
         // ˆÊ’u‚ÌŒvŽZ
@@ -61,8 +55,8 @@ public class InventoryCursor : CursorBase
         _currentSlot = SlotList[_currentSlotIndex];
         if (!_ui.IsOpenUI || _currentSlotIndex % 5 < 5)
         {
+            _mainhandSlotIndex = _currentSlotIndex % 5;
             _mainhand = _currentSlot;
-            _mainhandSlotIndex = _currentSlotIndex;
         }
 
         // •`‰æ
@@ -76,8 +70,8 @@ public class InventoryCursor : CursorBase
         _currentSlot = SlotList[_currentSlotIndex];
         if (!_ui.IsOpenUI || _currentSlotIndex % 5 < 5)
         {
+            _mainhandSlotIndex = _currentSlotIndex % 5;
             _mainhand = _currentSlot;
-            _mainhandSlotIndex = _currentSlotIndex;
         }
 
         // •`‰æ
