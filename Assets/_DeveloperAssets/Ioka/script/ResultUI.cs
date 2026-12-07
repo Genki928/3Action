@@ -54,7 +54,7 @@ public class ResultUI : MonoBehaviour
             }
             if (isTiteSelected==false)
             {
-                SceneManager.LoadScene("MainScene");
+                SceneManager.LoadScene("StageSelectScene");
             }
         }
     }
