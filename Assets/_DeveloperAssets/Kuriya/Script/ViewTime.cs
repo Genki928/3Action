@@ -6,7 +6,7 @@ using UnityEngine.Windows;
 /*
  * 時計回転用スクリプト
  */
-public class ViewTime : MonoBehaviour
+public class ViewTime : ObjectBase
 {
     [SerializeField] RectTransform clock;
     [SerializeField] LegStateManager state;
@@ -18,7 +18,7 @@ public class ViewTime : MonoBehaviour
 
     void Update()
     {
-        if (clock == null) return;
+        if (clock == null || _isPaused) return;
 
         if (state.State is ExploringState ||
             state.State is RaidState)

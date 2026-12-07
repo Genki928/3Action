@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CursorManager : MonoBehaviour
+public class CursorManager : ObjectBase
 {
     // --- プロパティ ---
     public InventoryCursor InventoryCursor => _invCursor;
@@ -38,7 +38,7 @@ public class CursorManager : MonoBehaviour
 
     public void CursorUp(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _isPaused) return;
 
         if (_isInventory && _isOpen) _currentCursor.CursorUp();
         // 描画
@@ -47,7 +47,7 @@ public class CursorManager : MonoBehaviour
 
     public void CursorDown(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _isPaused) return;
 
         if (_isInventory && _isOpen) _currentCursor.CursorDown();
 
@@ -57,7 +57,7 @@ public class CursorManager : MonoBehaviour
 
     public void CursorRight(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _isPaused) return;
 
         if (_isInventory) _currentCursor.CursorRight();
 
@@ -67,7 +67,7 @@ public class CursorManager : MonoBehaviour
 
     public void CursorLeft(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _isPaused) return;
 
         if (_isInventory) _currentCursor.CursorLeft();
 
@@ -82,14 +82,14 @@ public class CursorManager : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_isOpen) return;
+        if (!ctx.performed || !_isOpen || _isPaused) return;
 
         if (_isInventory) _invCursor.Interact();
     }
 
     public void SubInteract(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_isOpen) return;
+        if (!ctx.performed || !_isOpen || _isPaused) return;
 
         if (_isInventory)
         {
@@ -101,20 +101,10 @@ public class CursorManager : MonoBehaviour
     {
         // 中断処理
         if (!ctx.performed ||
-            !_isOpen || _isInventory) return;
+            !_isOpen || _isInventory || _isPaused) return;
         var vec = ctx.ReadValue<Vector2>();
 
         // 混ぜる関数を実行
         _craCursor.Mix(vec);
-    }
-
-    void OnEnable()
-    {
-        ;
-    }
-
-    void OnDisable()
-    {
-        ;
     }
 }

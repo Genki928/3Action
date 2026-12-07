@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class StateManagerBase : MonoBehaviour { }
+public abstract class StateManagerBase : ObjectBase { }
 
 public class StateManagerBase<TManager, TState> : StateManagerBase
     where TManager : StateManagerBase

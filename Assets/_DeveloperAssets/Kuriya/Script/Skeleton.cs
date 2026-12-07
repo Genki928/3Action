@@ -23,6 +23,8 @@ public class Skeleton : EnemyBase
 
     protected override void FixedUpdate()
     {
+        if (_isPaused) return;
+
         // 逃走中はEnemyBaseの通常処理
         if (IsFleeing)
         {

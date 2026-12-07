@@ -8,7 +8,7 @@ public class SpriteClip
     public float fps = 8f;
 }
 
-public class AnimControl : MonoBehaviour
+public class AnimControl : ObjectBase
 {
     public SpriteClip[] clips;
     public string startClip = "Idle";
@@ -49,7 +49,7 @@ public class AnimControl : MonoBehaviour
 
     void Update()
     {
-        if (current == null || current.frames == null || current.frames.Length == 0) return;
+        if (_isPaused || current == null || current.frames == null || current.frames.Length == 0) return;
 
         int frame = (int)((Time.time - startTime) * current.fps) % current.frames.Length;
         rend.material.mainTexture = current.frames[frame];

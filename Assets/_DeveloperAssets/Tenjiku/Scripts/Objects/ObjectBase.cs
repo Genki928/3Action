@@ -7,12 +7,12 @@ public class ObjectBase : MonoBehaviour
     protected bool _isPaused = false;
 
     // --- ÉÅÉ\ÉbÉh ---
-    void OnEnable()
+    protected virtual void OnEnable()
     {
         GameState.OnPaused += ChangedGameState;
     }
 
-    void OnDisable()
+    protected virtual void OnDisable()
     {
         GameState.OnPaused -= ChangedGameState;
     }

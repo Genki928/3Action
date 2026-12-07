@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InventoryManager : MonoBehaviour
+public class InventoryManager : ObjectBase
 {
     // --- プロパティ --- //
     public bool IsOpenUI => _isOpen;
@@ -47,7 +47,7 @@ public class InventoryManager : MonoBehaviour
     /// <summary> インベントリのUIを開閉する </summary>
     public void ToggleCraftUI(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _isPaused) return;
 
         // 画面を切り替える
         _isOpen = !_isOpen;
@@ -73,7 +73,7 @@ public class InventoryManager : MonoBehaviour
 
     public void CategoryChange(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_isOpen) return;
+        if (!ctx.performed || !_isOpen || _isPaused) return;
 
         _isInventory = !_isInventory;
         _cursor.SetCategory(_isInventory);
@@ -108,14 +108,16 @@ public class InventoryManager : MonoBehaviour
         _itemLore.SetLore(stack);
     }
 
-    void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         _player.Inventory.OnGetItem += Draw;
         _player.OnUseItem += ChangedInventory;
     }
 
-    void OnDisable()
+    protected override void OnDisable()
     {
+        base.OnDisable();
         _player.Inventory.OnGetItem -= Draw;
         _player.OnUseItem -= ChangedInventory;
     }

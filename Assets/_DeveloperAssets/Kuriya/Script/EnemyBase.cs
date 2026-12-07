@@ -132,6 +132,12 @@ public class EnemyBase : CharacterBase
     // --- 移動処理 ---
     protected virtual void FixedUpdate()
     {
+        if (_isPaused)
+        {
+            _rigidbody.linearVelocity = new(0.0f, 0.0f);
+            return;
+        }
+
         UpdateFleeFade(Time.fixedDeltaTime);
 
         if (_isKnockBack)

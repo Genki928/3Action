@@ -56,6 +56,8 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
 
     void Update()
     {
+        if (_isPaused) return;
+
         _currentState.Execute(this);
         
         if(Phase >= MAX_DAY)

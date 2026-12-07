@@ -183,13 +183,15 @@ public class PlayerController : CharacterBase
 
     public void SetDisplayOpen(bool open) => _isOpen = open;
 
-    void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         _inventory.OnOverItem += ItemOver;
     }
 
-    void OnDisable()
+    protected override void OnDisable()
     {
+        base.OnDisable();
         _inventory.OnOverItem -= ItemOver;
     }
 
