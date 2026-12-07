@@ -64,7 +64,7 @@ public class PlayerInventory : ObjectBase
         }
     }
 
-    void OnEnable()
+    protected override void OnEnable()
     {
         _inventory.OnGetItem += Draw;
     }
