@@ -31,6 +31,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "LCategoryChange",
+                    "type": "Button",
+                    "id": "a97b81ae-ee48-437d-83f0-86f98f688602",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RCategoryChange",
+                    "type": "Button",
+                    "id": "7ef9f712-cdd5-4fd8-bdbd-f2d416fc96cf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -97,6 +115,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "SUBMIT",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "267b0456-31ae-4023-a998-3ec461c8308d",
+                    "path": "<Gamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LCategoryChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "910026ba-9604-4a09-ae66-00f4ae1a9ba8",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RCategoryChange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
