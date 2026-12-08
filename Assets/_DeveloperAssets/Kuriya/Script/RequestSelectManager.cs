@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class RequestSelectManager : MonoBehaviour
+public class RequestSelectManager : StageSelectBase
 {
     // àÀóäÇÃéÌóﬁ
     [System.Serializable]
@@ -43,9 +41,12 @@ public class RequestSelectManager : MonoBehaviour
     }
 
     // è„à⁄ìÆ
-    public void Up(InputAction.CallbackContext ctx)
+    //public void Up(InputAction.CallbackContext ctx)
+    public override void CursorUp()
     {
-        if (isChangingScene || !ctx.performed) return;
+        //if (isChangingScene || !ctx.performed) return;
+        if (isChangingScene) return;
+
         if (requestItems.Count == 0) return;
 
         arrowPos--;
@@ -57,9 +58,12 @@ public class RequestSelectManager : MonoBehaviour
     }
 
     // â∫à⁄ìÆ
-    public void Down(InputAction.CallbackContext ctx)
+    //public void Down(InputAction.CallbackContext ctx)
+    public override void CursorDown()
     {
-        if (isChangingScene || !ctx.performed) return;
+        //if (isChangingScene || !ctx.performed) return;
+        if (isChangingScene) return;
+
         if (requestItems.Count == 0) return;
 
         arrowPos++;
@@ -94,9 +98,12 @@ public class RequestSelectManager : MonoBehaviour
     }
 
     // åàíË
-    public void Submit(InputAction.CallbackContext ctx)
+    //public void Submit(InputAction.CallbackContext ctx)
+    public override void Interact()
     {
-        if (isChangingScene || !ctx.performed) return;
+        //if (isChangingScene || !ctx.performed) return;
+        if (isChangingScene) return;
+
         if (requestItems.Count == 0) return;
 
         ExecuteRequest(requestItems[arrowPos]);
