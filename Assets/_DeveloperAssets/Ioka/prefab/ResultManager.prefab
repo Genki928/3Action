@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4323243469471030832}
   - component: {fileID: 5835730197965190931}
-  - component: {fileID: 7792345817838173510}
   m_Layer: 0
   m_Name: ResultManager
   m_TagString: Untagged
@@ -51,19 +50,3 @@ MonoBehaviour:
   nowScoreText: {fileID: 0}
   countDuration: 1
   countupSE: {fileID: 8300000, guid: 6579804b91cb0e74089c764fda08d863, type: 3}
---- !u!114 &7792345817838173510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3196131394074590848}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2913e07da5194c7478e21313afc8efd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeOutTime: 0.5
-  fadeInTime: 0.5
-  fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  fadeInOnStart: 1
