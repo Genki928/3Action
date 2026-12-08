@@ -1698,10 +1698,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5835730197965190931, guid: c25578ac5b1fc784bbb1bb4b1ee968fb, type: 3}
-      propertyPath: countupSE
-      value: 
-      objectReference: {fileID: 8300000, guid: 6579804b91cb0e74089c764fda08d863, type: 3}
-    - target: {fileID: 5835730197965190931, guid: c25578ac5b1fc784bbb1bb4b1ee968fb, type: 3}
       propertyPath: nowScoreText
       value: 
       objectReference: {fileID: 1245956431}

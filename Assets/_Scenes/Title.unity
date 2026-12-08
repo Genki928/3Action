@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 1015014401}
   - component: {fileID: 1015014400}
   - component: {fileID: 1015014403}
+  - component: {fileID: 1015014404}
   - component: {fileID: 1015014402}
   m_Layer: 0
   m_Name: TitleManager
@@ -596,6 +597,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1015014404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015014399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2913e07da5194c7478e21313afc8efd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeOutTime: 0.5
+  fadeInTime: 0.5
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  fadeInOnStart: 1
 --- !u!1 &1027058764
 GameObject:
   m_ObjectHideFlags: 0

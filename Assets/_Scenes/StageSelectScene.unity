@@ -409,6 +409,7 @@ GameObject:
   - component: {fileID: 910960059}
   - component: {fileID: 910960058}
   - component: {fileID: 910960060}
+  - component: {fileID: 910960061}
   m_Layer: 0
   m_Name: RequestSelectManager
   m_TagString: Untagged
@@ -531,11 +532,35 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f512c236-93b3-4916-8c19-763e2e3558af
     m_ActionName: 'Title/SUBMIT[/Keyboard/z,/XInputControllerWindows/buttonNorth]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a97b81ae-ee48-437d-83f0-86f98f688602
+    m_ActionName: RequestSelect/LCategoryChange
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 7ef9f712-cdd5-4fd8-bdbd-f2d416fc96cf
+    m_ActionName: RequestSelect/RCategoryChange
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: RequestSelect
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &910960061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910960057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2913e07da5194c7478e21313afc8efd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeOutTime: 0.5
+  fadeInTime: 0.5
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  fadeInOnStart: 1
 --- !u!1 &1021020633
 GameObject:
   m_ObjectHideFlags: 0

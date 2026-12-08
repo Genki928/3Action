@@ -984,6 +984,7 @@ GameObject:
   - component: {fileID: 935993322}
   - component: {fileID: 935993323}
   - component: {fileID: 935993316}
+  - component: {fileID: 935993324}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1180,6 +1181,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefab: {fileID: 3727085421031681642, guid: 757c5963efc169b45be6a99294c1c02b, type: 3}
+--- !u!114 &935993324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935993315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2913e07da5194c7478e21313afc8efd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeOutTime: 0.5
+  fadeInTime: 0.5
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  fadeInOnStart: 1
 --- !u!1 &1282818702
 GameObject:
   m_ObjectHideFlags: 0

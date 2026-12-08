@@ -137,6 +137,6 @@ public class TitleManager : MonoBehaviour
         if (string.IsNullOrEmpty(sceneName)) return;
 
         isChangingScene = true;
-        SceneManager.LoadScene(sceneName);
+        SceneFader.Load(sceneName);
     }
 }

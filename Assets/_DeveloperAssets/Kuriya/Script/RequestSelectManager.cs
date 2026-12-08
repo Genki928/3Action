@@ -119,6 +119,6 @@ public class RequestSelectManager : MonoBehaviour
 
         Debug.Log(sceneName);
         isChangingScene = true;
-        SceneManager.LoadScene(sceneName);
+        SceneFader.Load(sceneName);
     }
 }
