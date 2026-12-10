@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Flower : EnemyBase
@@ -38,6 +37,9 @@ public class Flower : EnemyBase
     [SerializeField] float BLINK_SPEED = 3.0f;
     [SerializeField] float BLINK_ACCELERATION = 5.0f;
     [SerializeField] float EMISSION_POWER = 2.0f;
+
+    [Header("▼ SE")]
+    [SerializeField] AudioClip chargeSE;
 
     // チャージ演出
     MaterialPropertyBlock _propertyBlock;
@@ -80,6 +82,20 @@ public class Flower : EnemyBase
 
         SetupChargeEffect();
         SetupPredictionLine();
+    }
+
+
+    // =====================================================
+    // ノックバック無効
+    // =====================================================
+
+    // Flowerはノックバックしない
+    // (CharacterBase.KnockBack を virtual にしておく必要があります)
+    public override void KnockBack(
+        Vector3 direction,
+        float power,
+        float duration)
+    {
     }
 
 
@@ -202,6 +218,12 @@ public class Flower : EnemyBase
         _stateTimer = 0.0f;
 
         StopMovement();
+
+        // チャージ開始SE
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlaySE(chargeSE);
+        }
 
         // 固定した位置を向く
         LookAtTarget(

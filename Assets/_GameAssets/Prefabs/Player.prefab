@@ -63,7 +63,7 @@ MonoBehaviour:
   _inventoryManager: {fileID: 0}
   ATTACK_POWER: 1
   _potion: {fileID: 1184599141640355561, guid: 498442bbbd6b8144bab283852a8aa297, type: 3}
-  MoveClip: {fileID: 8300000, guid: 5f6619e13815bd743a4c7fa492c1c6d6, type: 3}
+  MoveClip: {fileID: 0}
 --- !u!114 &7554095805665473261
 MonoBehaviour:
   m_ObjectHideFlags: 0

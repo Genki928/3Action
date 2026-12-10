@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 3718453409128610455}
   - component: {fileID: 7448080902379127866}
   - component: {fileID: 7106941306643697295}
-  - component: {fileID: -6126500151611262125}
   - component: {fileID: 3032501286557900929}
+  - component: {fileID: 6693451687532725919}
   m_Layer: 6
   m_Name: Flower
   m_TagString: Untagged
@@ -50,12 +50,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85ecac8fc43584747ae49b62b1a58b78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FLASH_DURATION: 0.25
+  FLASH_BRIGHTNESS: 3
+  FLASH_EMISSION: 2
   _dropItem: []
   _deathEffect: {fileID: 1177370452557509393, guid: 3206d35a761e2ef49b33c882302f3549, type: 3}
   MOVE_SPEED: 1
   KNOCKBACK_POWER: 5
   KNOCKBACK_DURATION: 0.2
-  MAX_HP: 20
+  MAX_HP: 30
   POWER: 1
   FACING_DEADZONE: 0.1
   FACING_CONFIRM_TIME: 0.2
@@ -67,6 +70,15 @@ MonoBehaviour:
   FLEE_SPEED_RATE: 1
   FLEE_FADE_DELAY: 5
   FLEE_FADE_DURATION: 2
+  PARTICLE_COUNT: 120
+  PARTICLE_COLOR: {r: 0.18, g: 0.18, b: 0.18, a: 1}
+  PARTICLE_LIFE_MIN: 1.2
+  PARTICLE_LIFE_MAX: 2
+  PARTICLE_SPEED_MIN: 0.5
+  PARTICLE_SPEED_MAX: 1.5
+  PARTICLE_SIZE_MIN: 0.04
+  PARTICLE_SIZE_MAX: 0.12
+  Zombi_Audio: {fileID: 0}
   beamPrefab: {fileID: 2272560845313324358, guid: e9395e27ea675574f9a23f7c05d51961, type: 3}
   beamPoint: {fileID: 1768644663118044171}
   BEAM_CHARGE_TIME: 1
@@ -84,6 +96,7 @@ MonoBehaviour:
   BLINK_SPEED: 3
   BLINK_ACCELERATION: 5
   EMISSION_POWER: 2
+  chargeSE: {fileID: 8300000, guid: fba314fd751ba40438b893eddfc6493d, type: 3}
 --- !u!114 &4330492229585217720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,8 +201,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!136 &-6126500151611262125
-CapsuleCollider:
+--- !u!114 &3032501286557900929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652064762787304387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8368c4bb5c63a634883ab2ec69ea6446, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _anim: {fileID: 4330492229585217720}
+--- !u!65 &6693451687532725919
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -206,21 +232,6 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.3
-  m_Height: 0.7856472
-  m_Direction: 1
-  m_Center: {x: 0, y: -0.09282265, z: 0}
---- !u!114 &3032501286557900929
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1652064762787304387}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8368c4bb5c63a634883ab2ec69ea6446, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _anim: {fileID: 4330492229585217720}
+  serializedVersion: 3
+  m_Size: {x: 0.47249344, y: 0.87422526, z: 1}
+  m_Center: {x: 0.01011866, y: 0.062888496, z: 0}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: 200
   _name: "\u5263"
-  _lore: sososososososos
+  _lore: 
   _sprite: {fileID: 21300000, guid: bda42e268cec86e4399af707eb9bfe87, type: 3}
   _material: {fileID: 0}
   _maxCount: 1

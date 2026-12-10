@@ -65,7 +65,7 @@ MonoBehaviour:
   HIT_MASK:
     serializedVersion: 2
     m_Bits: 4294967295
-  BeamSound: {fileID: 8300000, guid: aff644f589968074a8be7bc2a96dc2ab, type: 3}
+  BeamSound: {fileID: 8300000, guid: a40bd65433b8b484d9b1a38906426ddb, type: 3}
 --- !u!54 &4429861262026094615
 Rigidbody:
   m_ObjectHideFlags: 0

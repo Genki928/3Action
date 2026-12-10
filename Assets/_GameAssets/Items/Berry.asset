@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: Berry
   m_EditorClassIdentifier: 
   _id: 0
-  _name: "\u30D9\u30EA\u30FC\u3001\u30A2\u30EA"
-  _lore: bebebebebe
+  _name: "\u30D9\u30EA-"
+  _lore: "\u30FB\u6CBB\u7652"
   _sprite: {fileID: 3688632228890968987, guid: c80a3d0d94153fd46a40009201b69c4d, type: 3}
   _material: {fileID: 2100000, guid: 9386a154f33c89f43a6c3a1b0bdb5f73, type: 2}
   _maxCount: 64
   _value: 0
   _cooltime: 3
   _once: 1
+  _canUse: 1
   _canMix: 1
   _itemAbility:
   - {fileID: 11400000, guid: 38ec1366c940a9f44acbedae046705c7, type: 2}

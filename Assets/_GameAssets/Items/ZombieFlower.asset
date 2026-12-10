@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: 105
   _name: "\u30BE\u30F3\u30D3\u306E\u82B1"
-  _lore: "\u6BD2\u304B\u3082\u30C3\uFF01"
+  _lore: "\u30FB\u79FB\u52D5\u901F\u5EA6\u30C0\u30A6\u30F3"
   _sprite: {fileID: 6964855023007561130, guid: 7b28fa5b7e6f3424ebc5168f0d9f3b34, type: 3}
   _material: {fileID: 2100000, guid: e1463e35115bd434dbaadb8d8aea2033, type: 2}
   _maxCount: 64

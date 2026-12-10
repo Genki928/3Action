@@ -50,6 +50,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58ad46c1f60a3e348864ce71585ffe09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FLASH_DURATION: 0.25
+  FLASH_BRIGHTNESS: 3
+  FLASH_EMISSION: 2
   _dropItem:
   - _dropChance: 70
     _stack: {fileID: 11400000, guid: 57bdf8fa3989d34459f0a2d635d142e3, type: 2}
@@ -67,7 +70,7 @@ MonoBehaviour:
   MOVE_SPEED: 2
   KNOCKBACK_POWER: 5
   KNOCKBACK_DURATION: 0.2
-  MAX_HP: 3
+  MAX_HP: 10
   POWER: 1
   FACING_DEADZONE: 0.1
   FACING_CONFIRM_TIME: 0.2
@@ -79,6 +82,14 @@ MonoBehaviour:
   FLEE_SPEED_RATE: 1
   FLEE_FADE_DELAY: 5
   FLEE_FADE_DURATION: 2
+  PARTICLE_COUNT: 120
+  PARTICLE_COLOR: {r: 0.18, g: 0.18, b: 0.18, a: 1}
+  PARTICLE_LIFE_MIN: 1.2
+  PARTICLE_LIFE_MAX: 2
+  PARTICLE_SPEED_MIN: 0.5
+  PARTICLE_SPEED_MAX: 1.5
+  PARTICLE_SIZE_MIN: 0.04
+  PARTICLE_SIZE_MAX: 0.12
   Zombi_Audio: {fileID: 8300000, guid: 569db2ea49ef2604b8ae153149958552, type: 3}
 --- !u!114 &4330492229585217720
 MonoBehaviour:

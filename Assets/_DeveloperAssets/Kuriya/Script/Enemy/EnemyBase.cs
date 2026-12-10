@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,7 +26,6 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected int MAX_HP = 3;
     [SerializeField] protected int POWER = 1;
 
-    // 攻撃力を外部から参照
     public int AttackPower => POWER;
 
     [Header("▼ Facing")]
@@ -51,18 +49,25 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected float FLEE_FADE_DELAY = 5.0f;
     [SerializeField] protected float FLEE_FADE_DURATION = 2.0f;
 
+    [Header("▼ Disappear Particles")]
+    [SerializeField] int PARTICLE_COUNT = 120;
+    [SerializeField]
+    Color PARTICLE_COLOR =
+        new Color(0.18f, 0.18f, 0.18f, 1.0f);
+    [SerializeField] float PARTICLE_LIFE_MIN = 1.2f;
+    [SerializeField] float PARTICLE_LIFE_MAX = 2.0f;
+    [SerializeField] float PARTICLE_SPEED_MIN = 0.5f;
+    [SerializeField] float PARTICLE_SPEED_MAX = 1.5f;
+    [SerializeField] float PARTICLE_SIZE_MIN = 0.04f;
+    [SerializeField] float PARTICLE_SIZE_MAX = 0.12f;
 
     [Header("▼ Audio")]
-    [SerializeField]AudioClip Zombi_Audio;
+    [SerializeField] AudioClip Zombi_Audio;
 
     LegStateManager _phaseManager;
     float _fleeTimer;
 
-    static readonly int BaseColorId =
-        Shader.PropertyToID("_BaseColor");
-
-    static readonly int ColorId =
-        Shader.PropertyToID("_Color");
+    bool _isDisappearing;
 
     // --- 初期化 ---
     protected override void Start()
@@ -83,66 +88,227 @@ public class EnemyBase : CharacterBase
         _phaseManager != null &&
         _phaseManager.State is not RaidState;
 
-    // --- 逃走時の透明化 ---
+    // --- 逃走時の消滅処理 ---
     void UpdateFleeFade(float dt)
     {
+        if (_isDisappearing)
+            return;
+
         if (!IsFleeing)
         {
-            if (_fleeTimer > 0.0f)
-            {
-                _fleeTimer = 0.0f;
-                SetAlpha(1.0f);
-            }
-
+            _fleeTimer = 0.0f;
             return;
         }
 
         _fleeTimer += dt;
 
-        float fade =
-            (_fleeTimer - FLEE_FADE_DELAY) /
-            Mathf.Max(FLEE_FADE_DURATION, 0.01f);
+        float disappearTime =
+            FLEE_FADE_DELAY + FLEE_FADE_DURATION;
 
-        if (fade <= 0.0f)
-            return;
-
-        SetAlpha(1.0f - Mathf.Clamp01(fade));
-
-        if (fade >= 1.0f)
-            Destroy(gameObject);
+        if (_fleeTimer >= disappearTime)
+        {
+            DisappearWithParticles();
+        }
     }
 
-    // --- 透明度変更 ---
-    void SetAlpha(float alpha)
+    // --- パーティクルによる消滅 ---
+    void DisappearWithParticles()
     {
-        if (_renderer == null)
+        if (_isDisappearing)
             return;
 
-        Material m = _renderer.material;
+        _isDisappearing = true;
 
-        int id = m.HasProperty(BaseColorId)
-            ? BaseColorId
-            : ColorId;
+        // 移動を停止
+        if (_rigidbody != null)
+        {
+            _rigidbody.linearVelocity = Vector3.zero;
+        }
 
-        if (!m.HasProperty(id))
-            return;
+        // パーティクル生成
+        CreateDisappearParticles();
 
-        Color c = m.GetColor(id);
-        c.a = alpha;
+        // 敵本体の描画を停止
+        Renderer[] renderers =
+            GetComponentsInChildren<Renderer>();
 
-        m.SetColor(id, c);
+        foreach (Renderer r in renderers)
+        {
+            r.enabled = false;
+        }
+
+        // 当たり判定を停止
+        Collider[] colliders =
+            GetComponentsInChildren<Collider>();
+
+        foreach (Collider c in colliders)
+        {
+            c.enabled = false;
+        }
+
+        // 敵本体を削除
+        Destroy(gameObject);
+    }
+
+    // --- 消滅パーティクル生成 ---
+    void CreateDisappearParticles()
+    {
+        GameObject effect = new GameObject("EnemyDisappearEffect");
+        effect.transform.position = transform.position;
+
+        ParticleSystem ps =
+            effect.AddComponent<ParticleSystem>();
+
+        ParticleSystemRenderer psRenderer =
+            effect.GetComponent<ParticleSystemRenderer>();
+
+        // Main
+        var main = ps.main;
+        main.loop = false;
+        main.playOnAwake = false;
+        main.duration = 2.5f;
+        main.maxParticles = PARTICLE_COUNT;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(
+            PARTICLE_LIFE_MIN,
+            PARTICLE_LIFE_MAX
+        );
+        main.startSpeed = new ParticleSystem.MinMaxCurve(
+            PARTICLE_SPEED_MIN,
+            PARTICLE_SPEED_MAX
+        );
+        main.startSize = new ParticleSystem.MinMaxCurve(
+            PARTICLE_SIZE_MIN,
+            PARTICLE_SIZE_MAX
+        );
+        main.startColor = PARTICLE_COLOR;
+
+        // Emission
+        var emission = ps.emission;
+        emission.enabled = false;
+
+        // Shape
+        var shape = ps.shape;
+        shape.enabled = true;
+        shape.shapeType = ParticleSystemShapeType.Sphere;
+        shape.radius = 0.45f;
+
+        // Velocity over Lifetime
+        var velocity = ps.velocityOverLifetime;
+        velocity.enabled = true;
+        velocity.space = ParticleSystemSimulationSpace.Local;
+        velocity.x = new ParticleSystem.MinMaxCurve(-0.5f, 0.5f);
+        velocity.y = new ParticleSystem.MinMaxCurve(0.5f, 1.5f);
+        velocity.z = new ParticleSystem.MinMaxCurve(-0.5f, 0.5f);
+
+        // Noise
+        var noise = ps.noise;
+        noise.enabled = true;
+        noise.strength = 0.5f;
+        noise.frequency = 0.5f;
+        noise.scrollSpeed = 0.5f;
+
+        // Color over Lifetime
+        var color = ps.colorOverLifetime;
+        color.enabled = true;
+
+        Gradient gradient = new Gradient();
+
+        gradient.SetKeys(
+            new GradientColorKey[]
+            {
+                new GradientColorKey(PARTICLE_COLOR, 0.0f),
+                new GradientColorKey(PARTICLE_COLOR, 1.0f)
+            },
+            new GradientAlphaKey[]
+            {
+                new GradientAlphaKey(1.0f, 0.0f),
+                new GradientAlphaKey(0.0f, 1.0f)
+            }
+        );
+
+        color.color = gradient;
+
+        // Size over Lifetime
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+
+        AnimationCurve sizeCurve = new AnimationCurve(
+            new Keyframe(0.0f, 1.0f),
+            new Keyframe(1.0f, 0.0f)
+        );
+
+        size.size = new ParticleSystem.MinMaxCurve(1.0f, sizeCurve);
+
+        // Material
+        Shader shader = Shader.Find(
+            "Universal Render Pipeline/Particles/Unlit"
+        );
+
+        if (shader == null)
+        {
+            shader = Shader.Find("Particles/Standard Unlit");
+        }
+
+        if (shader == null)
+        {
+            shader = Shader.Find("Sprites/Default");
+        }
+
+        if (shader != null)
+        {
+            Material particleMaterial = new Material(shader);
+
+            // マテリアル側の色は白に固定
+            if (particleMaterial.HasProperty("_BaseColor"))
+            {
+                particleMaterial.SetColor(
+                    "_BaseColor",
+                    Color.white
+                );
+            }
+
+            if (particleMaterial.HasProperty("_Color"))
+            {
+                particleMaterial.SetColor(
+                    "_Color",
+                    Color.white
+                );
+            }
+
+            psRenderer.sharedMaterial = particleMaterial;
+
+            Destroy(particleMaterial, 3.0f);
+        }
+
+        // 描画設定
+        psRenderer.renderMode = ParticleSystemRenderMode.Billboard;
+
+        // 一度だけ放出
+        ps.Emit(PARTICLE_COUNT);
+
+        ps.Play();
+
+        // パーティクル終了後に削除
+        Destroy(effect, 3.0f);
     }
 
     // --- 移動処理 ---
     protected virtual void FixedUpdate()
     {
+        if (_isDisappearing)
+            return;
+
         if (_isPaused)
         {
-            _rigidbody.linearVelocity = new(0.0f, 0.0f);
+            _rigidbody.linearVelocity = Vector3.zero;
             return;
         }
 
         UpdateFleeFade(Time.fixedDeltaTime);
+
+        if (_isDisappearing)
+            return;
 
         if (_isKnockBack)
             return;
@@ -284,9 +450,17 @@ public class EnemyBase : CharacterBase
     {
         if (_health.Value <= 0)
         {
-            SoundManager.Instance.PlaySE(Zombi_Audio);
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlaySE(Zombi_Audio);
+            }
+
             OnDefeated();
+            return;
         }
+
+        // 生きていれば白く光る
+        StartFlash();
     }
 
     // --- 撃破処理 ---

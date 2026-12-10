@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: po
   m_EditorClassIdentifier: 
   _id: 1000
-  _name: p
+  _name: "\u30DD\u30FC\u30B7\u30E7\u30F3"
   _lore: 
   _sprite: {fileID: 1754165075074275722, guid: a9b1275860132014cac429a369aec4a5, type: 3}
   _material: {fileID: 0}

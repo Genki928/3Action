@@ -6,6 +6,7 @@ public class Sword : DamageCollisionBase
     [SerializeField] float _rotateAngle = 180.0f;
     [SerializeField] float _rotateSpeed = 720.0f;
     [SerializeField] float _radius = 1.0f;
+    [SerializeField] float _forwardOffset = 0.5f; 
 
     [Header("見た目の設定")]
     [SerializeField] bool _mirrorRightToLeft = false; // OFF: 左から右のときに左右反転 / ON: 右から左のときに反転
@@ -25,6 +26,7 @@ public class Sword : DamageCollisionBase
     bool _isAttacking;
 
     [SerializeField] AudioClip _swingSound;
+    [SerializeField] AudioClip _hitSound;
 
     public void Init(PlayerController player, Vector3 direction)
     {
@@ -71,8 +73,8 @@ public class Sword : DamageCollisionBase
             ) * _attackDirection;
 
         // プレイヤーを中心に配置
-        transform.position =
-            _player.position + rotatedDirection * _radius;
+        Vector3 center = _player.position + _attackDirection * _forwardOffset;
+        transform.position = center + rotatedDirection * _radius;
 
         transform.rotation =
      Quaternion.LookRotation(rotatedDirection)
@@ -105,6 +107,8 @@ public class Sword : DamageCollisionBase
             Debug.Log("EnemyBase が見つかりません");
             return;
         }
+
+        SoundManager.Instance?.PlaySE(_hitSound);
 
         Debug.Log("敵に攻撃が命中！");
 
