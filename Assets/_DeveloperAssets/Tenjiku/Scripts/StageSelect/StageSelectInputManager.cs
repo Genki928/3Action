@@ -8,13 +8,12 @@ public class StageSelectInputManager : MonoBehaviour
     [Header("Бе Stage")]
     [SerializeField] StageSelectBase _startStage;
     [SerializeField] List<StageSelectBase> _stages = new();
+    StageSelectBase _currentStage;
+    int _currentStageIndex = 0;
 
     [Header("Бе MoveObject")]
     [SerializeField] GameObject _canvas;
-    [SerializeField] GameObject _background;
 
-    [SerializeField] StageSelectBase _currentStage;
-    int _currentStageIndex = 0;
 
     void Start()
     {

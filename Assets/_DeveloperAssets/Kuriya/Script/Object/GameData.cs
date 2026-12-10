@@ -8,4 +8,6 @@ public static class GameData
 
     // ƒg[ƒ^ƒ‹‚Ì‹àŠz
     public static int totalScore = new();
+
+    public static int debtScore = 10000;
 }
