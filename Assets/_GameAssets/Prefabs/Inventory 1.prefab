@@ -1095,8 +1095,6 @@ MonoBehaviour:
   _startItem:
   - _item: {fileID: 11400000, guid: 2261aac1ba606af4e8aea6ab56138138, type: 2}
     _count: 1
-  - _item: {fileID: 11400000, guid: ff7c5437d894fa643a48f49be17c6dad, type: 2}
-    _count: 129
   _cauldron: {fileID: 6020281498205141089}
   _cursor: {fileID: 637552966215180162}
   _itemSlot:
@@ -1187,6 +1185,18 @@ MonoBehaviour:
       - m_Target: {fileID: 3172801086791773176}
         m_TargetAssemblyTypeName: InventoryManager, Assembly-CSharp
         m_MethodName: CategoryChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 637552966215180162}
+        m_TargetAssemblyTypeName: CursorManager, Assembly-CSharp
+        m_MethodName: RMoveHotbar
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1310,6 +1320,34 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: c37812e3-29a6-48ee-a862-1cd9082169d5
     m_ActionName: 'Cursor/Round[/XInputControllerWindows/rightStick/up,/XInputControllerWindows/leftStick/down,/XInputControllerWindows/leftStick/left,/XInputControllerWindows/rightStick/right]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3172801086791773176}
+        m_TargetAssemblyTypeName: InventoryManager, Assembly-CSharp
+        m_MethodName: CategoryChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 637552966215180162}
+        m_TargetAssemblyTypeName: CursorManager, Assembly-CSharp
+        m_MethodName: LMoveHotbar
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: a19f27e3-330a-4eab-a3fa-7efceb81dd5e
+    m_ActionName: 'Cursor/LCategoryChange[/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Cursor

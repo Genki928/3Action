@@ -62,7 +62,7 @@ MonoBehaviour:
   _anim: {fileID: 7554095805665473261}
   _inventoryManager: {fileID: 0}
   ATTACK_POWER: 1
-  _potion: {fileID: 0}
+  _potion: {fileID: 1184599141640355561, guid: 498442bbbd6b8144bab283852a8aa297, type: 3}
   MoveClip: {fileID: 8300000, guid: 5f6619e13815bd743a4c7fa492c1c6d6, type: 3}
 --- !u!114 &7554095805665473261
 MonoBehaviour:
@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ead486941a66b84a8cd0ed98848cf35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _defaultAttackCollision: {fileID: 1956611048831083307, guid: 3c60084071891834c9e10db3c19234ab, type: 3}
+  _defaultAttackCollision: {fileID: 8634813796808292022, guid: 42d924d0168d99e4598e150ec99496db, type: 3}
 --- !u!114 &1976567967024273714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,6 +320,6 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.2
-  m_Height: 0.5
+  m_Height: 0.66
   m_Direction: 1
-  m_Center: {x: 0.05, y: 0.2, z: 0}
+  m_Center: {x: -0.19, y: -0.05, z: 0}
