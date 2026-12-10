@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Scenes/StageSelectScene.unity
     guid: ad640ba546a02174797c27c3d233053c
+  - enabled: 1
+    path: Assets/_Scenes/Clear.unity
+    guid: fe2481704dfb10146b76ba36d04515d9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

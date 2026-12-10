@@ -18,10 +18,13 @@ MonoBehaviour:
   _sprite: {fileID: 6964855023007561130, guid: 7b28fa5b7e6f3424ebc5168f0d9f3b34, type: 3}
   _material: {fileID: 2100000, guid: e1463e35115bd434dbaadb8d8aea2033, type: 2}
   _maxCount: 64
-  _value: 0
+  _value: 10
   _cooltime: 2
   _once: 1
   _canUse: 1
   _canMix: 1
   _itemAbility:
   - {fileID: 11400000, guid: d224487b76274604aa257bbb5f79244f, type: 2}
+  _image:
+    _sprite: {fileID: 0}
+    _priority: 0

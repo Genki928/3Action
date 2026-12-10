@@ -36,7 +36,7 @@ public class PaymentManager : StageSelectBase
 
         // ƒV[ƒ“‘JˆÚ
         if (GameData.debtScore > 0) return;
-        SceneFader.Load("result");
+        SceneFader.Load("Clear");
     }
 
     public override void Cancel()

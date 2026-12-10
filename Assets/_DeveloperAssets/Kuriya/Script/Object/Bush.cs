@@ -27,7 +27,7 @@ public class Bush : InteractObj
 
         // ドロップ
         //inventory.AddItem(new(_itemData));
-        ItemGenerator.Instance.ItemGenerate(transform.position, _itemData);
+        ItemGenerator.Instance.ItemGenerate(transform.position, new(_itemData.Item, _itemData.Count));
         //SoundManager.Instance.PlaySE(BushClip);//ブッシュ壊したときの音
 
         return true;
