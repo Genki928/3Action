@@ -88,16 +88,8 @@ public class InventoryManager : ObjectBase
         for (int i = 0; i < _itemSlot.Length; i++)
         {
             // そのスロットがアイテムを持つなら、
-            if (i < hasItemCount)
-            {
-                // アイテムを描画
-                _itemSlot[i].GetItem(_player.Inventory.Stack[i]);
-            }
-            else
-            {
-                // 描画をリセット
-                _itemSlot[i].GetItem();
-            }
+            _itemSlot[i].GetItem(_player.Inventory.Stack[i]);
+
         }
     }
 

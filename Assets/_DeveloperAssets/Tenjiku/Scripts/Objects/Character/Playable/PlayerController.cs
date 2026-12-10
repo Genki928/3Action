@@ -181,7 +181,6 @@ public class PlayerController : CharacterBase
         {
             Inventory.AddItem(item.Stack);
             Inventory.UpdateResultItems();
-            Debug.Log("aaaaaaaaa" + Inventory.ResultItems[1]);
             Destroy(item.gameObject);
         }
     }

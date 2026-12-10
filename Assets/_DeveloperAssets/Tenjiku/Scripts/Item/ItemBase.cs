@@ -13,7 +13,6 @@ public class Item : ScriptableObject
     public Material Material => _material;
     public int MaxCount => _maxCount;
     public int Value => _value;
-    //public List<ItemType> Type => _type;
     public bool Once => _once;
     public bool CanUse => _canUse;
     public List<ItemAbility> ItemAbility => _itemAbility;
@@ -24,19 +23,28 @@ public class Item : ScriptableObject
     [Header("▼ 概要")]
     [SerializeField] protected ItemId _id;
     [SerializeField] protected string _name;  //名前
-    [SerializeField] protected string _lore;  //説明
+    [SerializeField, TextArea(3, 10)] protected string _lore;  //説明
     [SerializeField] protected Sprite _sprite; //画像
     [SerializeField] protected Material _material; //画像
     [SerializeField] protected int _maxCount = int.MaxValue; //最大数
     [SerializeField] protected int _value;    //売値
     [SerializeField] protected float _cooltime = 0.0f;
-    //[SerializeField] protected List<ItemType> _type;
 
     [Header("▼ 効能")]
     [SerializeField] protected bool _once = false;
     [SerializeField] protected bool _canUse = true;
     [SerializeField] protected bool _canMix = true;
     [SerializeField] protected List<ItemAbility> _itemAbility;  //インタラクト
+    [SerializeField] protected PotionImage _image;
+}
+
+[Serializable]
+public class PotionImage
+{
+    public Sprite Sprite => _sprite;
+    public int Priority => _priority;
+    [SerializeField] Sprite _sprite;
+    [SerializeField] int _priority;
 }
 
 [Serializable]
@@ -46,7 +54,7 @@ public class ItemStack
     public Item Item => _item;
     public int Count => _count;
     public List<ItemAbility> Ability => _ability;
-    public virtual Sprite Sprite => _sprite;
+    public virtual Sprite Sprite => _sprite ?? _item.Sprite;
 
     // --- メンバ変数 ---
     [SerializeField] protected Item _item;
