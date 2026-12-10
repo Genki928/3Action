@@ -25,6 +25,5 @@ MonoBehaviour:
   _canMix: 1
   _itemAbility:
   - {fileID: 11400000, guid: ed08f44bb60c2b24886b34c1c88c8d44, type: 2}
-  _image:
-    _sprite: {fileID: 0}
-    _priority: 0
+  _image: {fileID: 11400000, guid: a601bc5fa99ae114fa496691e4818b9d, type: 2}
+  _priority: 3

@@ -18,6 +18,8 @@ public class Item : ScriptableObject
     public List<ItemAbility> ItemAbility => _itemAbility;
     public float Cooltime => _cooltime;
     public bool CanMix => _canMix;
+    public PotionImage Image => _image;
+    public PotionPriority Priority => _priority;
 
     // --- メンバ変数 ---
     [Header("▼ 概要")]
@@ -36,16 +38,9 @@ public class Item : ScriptableObject
     [SerializeField] protected bool _canMix = true;
     [SerializeField] protected List<ItemAbility> _itemAbility;  //インタラクト
     [SerializeField] protected PotionImage _image;
+    [SerializeField] protected PotionPriority _priority;
 }
 
-[Serializable]
-public class PotionImage
-{
-    public Sprite Sprite => _sprite;
-    public int Priority => _priority;
-    [SerializeField] Sprite _sprite;
-    [SerializeField] int _priority;
-}
 
 [Serializable]
 public class ItemStack
