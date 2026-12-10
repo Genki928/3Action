@@ -37,6 +37,10 @@ public class TitleManager : MonoBehaviour
     [SerializeField] private int normalFontSize = 100;
     [SerializeField] private int selectedFontSize = 120;
 
+    [Header("オーディオ")]
+    [SerializeField] AudioClip moveSelect;
+    [SerializeField] AudioClip decision;
+
     // 現在の選択位置
     private int arrowPos = 0;
 
@@ -54,6 +58,8 @@ public class TitleManager : MonoBehaviour
         if (isChangingScene || !ctx.performed) return;
         if (menuItems.Count == 0) return;
 
+        SoundManager.Instance.PlaySE(moveSelect);
+
         arrowPos--;
 
         if (arrowPos < 0)
@@ -67,6 +73,8 @@ public class TitleManager : MonoBehaviour
     {
         if (isChangingScene || !ctx.performed) return;
         if (menuItems.Count == 0) return;
+
+        SoundManager.Instance.PlaySE(moveSelect);
 
         arrowPos++;
 
@@ -100,6 +108,8 @@ public class TitleManager : MonoBehaviour
     {
         if (isChangingScene || !ctx.performed) return;
         if (menuItems.Count == 0) return;
+
+        SoundManager.Instance.PlaySE(decision);
 
         ExecuteMenu(menuItems[arrowPos]);
     }
