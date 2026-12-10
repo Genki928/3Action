@@ -59,7 +59,7 @@ public class CursorManager : ObjectBase
     {
         if (!ctx.performed || _isPaused) return;
 
-        if (_isInventory) _currentCursor.CursorRight();
+        if (_isInventory && _isOpen) _currentCursor.CursorRight();
 
         // •`‰æ
         Draw();
@@ -69,7 +69,7 @@ public class CursorManager : ObjectBase
     {
         if (!ctx.performed || _isPaused) return;
 
-        if (_isInventory) _currentCursor.CursorLeft();
+        if (_isInventory && _isOpen) _currentCursor.CursorLeft();
 
         // •`‰æ
         Draw();
@@ -95,6 +95,26 @@ public class CursorManager : ObjectBase
         {
             _invCursor.Throw();
         }
+    }
+
+    public void LMoveHotbar(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.performed || _isPaused) return;
+
+        if (!_isOpen && _isInventory) _currentCursor.CursorLeft();
+
+        // •`‰æ
+        Draw();
+    }
+
+    public void RMoveHotbar(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.performed || _isPaused) return;
+
+        if (!_isOpen && _isInventory) _currentCursor.CursorRight();
+
+        // •`‰æ
+        Draw();
     }
 
     public void Mix(InputAction.CallbackContext ctx)
