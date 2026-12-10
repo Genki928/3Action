@@ -5,13 +5,16 @@ using UnityEngine.InputSystem;
 
 public class StageSelectInputManager : MonoBehaviour
 {
+    [SerializeField] StageSelectBase _startStage;
     [SerializeField] List<StageSelectBase> _stages = new();
     StageSelectBase _currentStage;
     int _currentStageIndex = 0;
 
     void Start()
     {
-        _currentStage = _stages[_stages.Count / 2];
+        if (!_stages.Contains(_startStage)) return;
+
+        _currentStage = _startStage;
     }
 
     void Update()
