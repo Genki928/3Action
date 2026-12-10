@@ -10,7 +10,7 @@ public class StageSelectInputManager : MonoBehaviour
     [SerializeField] List<StageSelectBase> _stages = new();
 
     [Header("Бе MoveObject")]
-    [SerializeField] GameObject _camera;
+    [SerializeField] GameObject _canvas;
     [SerializeField] GameObject _background;
 
     [SerializeField] StageSelectBase _currentStage;
@@ -38,22 +38,24 @@ public class StageSelectInputManager : MonoBehaviour
 
     public void LCategoryChange(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _currentStageIndex == 0) return;
 
-        _currentStageIndex = Math.Max(0, --_currentStageIndex);
-        _currentStage = _stages[_currentStageIndex];
-
-        SetPos(-1);
+        SetPos(Math.Max(0, --_currentStageIndex));
     }
 
     public void RCategoryChange(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || _currentStageIndex == _stages.Count - 1) return;
 
-        _currentStageIndex = Math.Min(++_currentStageIndex, _stages.Count - 1);
+        SetPos(Math.Min(++_currentStageIndex, _stages.Count - 1));
+    }
+
+    void SetPos(int nextIndex)
+    {
+        var spaceX = _currentStage.transform.position.x - _stages[nextIndex].transform.position.x;
+        _currentStageIndex = nextIndex;
         _currentStage = _stages[_currentStageIndex];
-
-        SetPos(1);
+        _canvas.transform.position = new(_canvas.transform.position.x + spaceX, _canvas.transform.position.y, _canvas.transform.position.z);
     }
 
     public void Cancel(InputAction.CallbackContext ctx)
@@ -89,11 +91,5 @@ public class StageSelectInputManager : MonoBehaviour
         if (!ctx.performed) return;
 
         _currentStage.CursorLeft();
-    }
-
-    void SetPos(int dir)
-    {
-        _background.transform.position =
-            new(_currentStage.transform.position.x, _background.transform.position.y, _background.transform.position.z);
     }
 }
