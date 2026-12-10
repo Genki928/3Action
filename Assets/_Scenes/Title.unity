@@ -513,7 +513,7 @@ MonoBehaviour:
   selectedFontSize: 110
   moveSelect: {fileID: 8300000, guid: 9013467dc2fc0e9489da706dfabd11df, type: 3}
   decision: {fileID: 8300000, guid: 49300009b66e1354e91a1de72024df74, type: 3}
-  TitleBGM: {fileID: 8300000, guid: 64d94acd94be8ff408183387a58e81df, type: 3}
+  TitleBGM: {fileID: 0}
 --- !u!4 &1015014401
 Transform:
   m_ObjectHideFlags: 0

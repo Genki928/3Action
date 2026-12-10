@@ -53,6 +53,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c13eff6b673bfb44ab3d941e762be9b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FLASH_DURATION: 0.25
+  FLASH_BRIGHTNESS: 3
+  FLASH_EMISSION: 2
   _camera: {fileID: 0}
   DISTANCE_Y: 10
   DISTANCE_Z: -10
@@ -63,7 +66,8 @@ MonoBehaviour:
   _inventoryManager: {fileID: 0}
   ATTACK_POWER: 1
   _potion: {fileID: 1184599141640355561, guid: 498442bbbd6b8144bab283852a8aa297, type: 3}
-  MoveClip: {fileID: 0}
+  MoveClip: {fileID: 8300000, guid: 32823fe31f235274a980c8555316fea6, type: 3}
+  DamageClip: {fileID: 8300000, guid: 53ca24f2e24605b409e8cf85e939458f, type: 3}
 --- !u!114 &7554095805665473261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,6 +277,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11f24d3b28a4142469c549347af261bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FLASH_DURATION: 0.25
+  FLASH_BRIGHTNESS: 3
+  FLASH_EMISSION: 2
 --- !u!54 &5964901957071087259
 Rigidbody:
   m_ObjectHideFlags: 0

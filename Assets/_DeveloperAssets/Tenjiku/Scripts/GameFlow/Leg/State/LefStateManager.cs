@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class LegStateManager : StateManagerBase<LegStateManager, IExploringState>
 {
@@ -17,6 +18,7 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
     [SerializeField] float _raidTimerLimit = 0.0f;
     [SerializeField] float _exploringTimerLimit = 0.0f;
     [SerializeField] int _phase = 0;
+    [SerializeField] Text text;
 
     // --- イベント ---
     public event Action OnExploreStarted;
@@ -65,7 +67,7 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
             Debug.Log("移行");
             SceneManager.LoadScene("result");
         }
-
+        TextUpdata();
     }
 
     public void FinishedMessage()
@@ -78,5 +80,10 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
         if (!ctx.performed) return;
 
         _currentState.Interact(this);
+    }
+
+    void TextUpdata()
+    {
+        text.text = $"{Phase+1}日目";
     }
 }
