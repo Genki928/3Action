@@ -408,7 +408,7 @@ public class DropItem
             ItemGenerator.Instance.ItemDrop(
                 owner.transform.position,
                 new(_stack, _count),
-                0.1f
+                0.5f
             );
         }
     }
