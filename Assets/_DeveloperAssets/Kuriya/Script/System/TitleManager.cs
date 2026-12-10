@@ -40,6 +40,7 @@ public class TitleManager : MonoBehaviour
     [Header("オーディオ")]
     [SerializeField] AudioClip moveSelect;
     [SerializeField] AudioClip decision;
+    [SerializeField] AudioClip TitleBGM;
 
     // 現在の選択位置
     private int arrowPos = 0;
@@ -50,6 +51,7 @@ public class TitleManager : MonoBehaviour
     void Start()
     {
         UpdateTextColor();
+        SoundManager.Instance.PlayBGM(TitleBGM);
     }
 
     // 上移動
