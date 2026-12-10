@@ -79,6 +79,7 @@ MonoBehaviour:
   FLEE_SPEED_RATE: 1
   FLEE_FADE_DELAY: 5
   FLEE_FADE_DURATION: 2
+  Zombi_Audio: {fileID: 8300000, guid: 569db2ea49ef2604b8ae153149958552, type: 3}
 --- !u!114 &4330492229585217720
 MonoBehaviour:
   m_ObjectHideFlags: 0

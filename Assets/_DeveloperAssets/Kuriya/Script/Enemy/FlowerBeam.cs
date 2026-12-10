@@ -41,6 +41,9 @@ public class FlowerBeam : MonoBehaviour
     [Header("Бе Hit")]
     [SerializeField] LayerMask HIT_MASK = ~0;
 
+    [Header("Бе Audio")]
+    [SerializeField] AudioClip BeamSound;
+
     LineRenderer _line;
 
     GameObject _muzzleSphere;
@@ -73,6 +76,8 @@ public class FlowerBeam : MonoBehaviour
 
     void Awake()
     {
+        SoundManager.Instance.PlaySE(BeamSound);
+
         _line = GetComponent<LineRenderer>();
 
         SetupLineRenderer(_line);
