@@ -930,6 +930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 223abd58e3ec2204aa160826a787e412, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _startStage: {fileID: 1159279192}
   _stages:
   - {fileID: 1159279192}
   - {fileID: 1629449083}
