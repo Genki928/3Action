@@ -51,6 +51,10 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected float FLEE_FADE_DELAY = 5.0f;
     [SerializeField] protected float FLEE_FADE_DURATION = 2.0f;
 
+
+    [Header("▼ Audio")]
+    [SerializeField]AudioClip Zombi_Audio;
+
     LegStateManager _phaseManager;
     float _fleeTimer;
 
@@ -279,7 +283,10 @@ public class EnemyBase : CharacterBase
     void OnDamaged()
     {
         if (_health.Value <= 0)
+        {
+            SoundManager.Instance.PlaySE(Zombi_Audio);
             OnDefeated();
+        }
     }
 
     // --- 撃破処理 ---
