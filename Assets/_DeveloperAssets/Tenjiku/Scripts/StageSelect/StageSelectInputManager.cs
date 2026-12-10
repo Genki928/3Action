@@ -2,23 +2,25 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class StageSelectInputManager : MonoBehaviour
 {
     [Header("Бе Stage")]
     [SerializeField] StageSelectBase _startStage;
     [SerializeField] List<StageSelectBase> _stages = new();
+    [SerializeField] Text _currentScore;
     StageSelectBase _currentStage;
     int _currentStageIndex = 0;
 
     [Header("Бе MoveObject")]
     [SerializeField] GameObject _canvas;
 
-
     void Start()
     {
         if (!_stages.Contains(_startStage)) return;
 
+        ResetText();
         _currentStage = _startStage;
         _currentStageIndex = _stages.IndexOf(_startStage);
     }
@@ -90,5 +92,22 @@ public class StageSelectInputManager : MonoBehaviour
         if (!ctx.performed) return;
 
         _currentStage.CursorLeft();
+    }
+
+    void ResetText()
+    {
+        _currentScore.text = GameData.totalScore.ToString() + " Gold";
+    }
+
+    void OnEnable()
+    {
+        foreach (var stage in _stages)
+            stage.OnChangedScore += ResetText;
+    }
+
+    void OnDisable()
+    {
+        foreach (var stage in _stages)
+            stage.OnChangedScore -= ResetText;
     }
 }

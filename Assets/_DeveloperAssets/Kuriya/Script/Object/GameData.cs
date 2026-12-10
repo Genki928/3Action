@@ -7,7 +7,10 @@ public static class GameData
     public static int selectedDays = 1;
 
     // ƒg[ƒ^ƒ‹‚Ì‹àŠz
-    public static int totalScore = new();
+    public static int totalScore = 15000;
 
-    public static int debtScore = 10000;
+    public static int debtScore = 1000;
+
+    public static int upgradePoint = 0;
+    public static int power = 1;
 }

@@ -14,6 +14,7 @@ public class PaymentManager : StageSelectBase
     void Start()
     {
         _debtText.text = GameData.debtScore.ToString() + " Gold";
+        _repaymentText.text = _repaymentAmount.ToString() + " Gold";
     }
 
     void Update()
@@ -23,12 +24,18 @@ public class PaymentManager : StageSelectBase
 
     public override void Interact()
     {
+        // 借金の返済
         GameData.debtScore -= _repaymentAmount;
-        _debtText.text = GameData.debtScore.ToString() + " Gold";
+        GameData.totalScore -= _repaymentAmount;
         _repaymentAmount = 0;
 
-        if (GameData.debtScore > 0) return;
+        // テキストの描画
+        NotifyStage();
+        _debtText.text = GameData.debtScore.ToString() + " Gold";
+        _repaymentText.text = _repaymentAmount.ToString() + " Gold";
 
+        // シーン遷移
+        if (GameData.debtScore > 0) return;
         SceneFader.Load("result");
     }
 
@@ -39,25 +46,35 @@ public class PaymentManager : StageSelectBase
 
     public override void CursorUp()
     {
-        _repaymentAmount = Math.Min(GameData.debtScore, _repaymentAmount + UaD_AMOUNT);
+        var amount = _repaymentAmount + UaD_AMOUNT;
+        if (amount > GameData.totalScore) return;
+
+        _repaymentAmount = Math.Min(GameData.debtScore, amount);
         SetText();
     }
 
     public override void CursorDown()
     {
-        _repaymentAmount = Math.Max(0, _repaymentAmount - UaD_AMOUNT);
+        var amount = _repaymentAmount - UaD_AMOUNT;
+
+        _repaymentAmount = Math.Max(0, amount);
         SetText();
     }
 
     public override void CursorRight()
     {
-        _repaymentAmount = Math.Min(GameData.debtScore, _repaymentAmount + MORE_UaD_AMOUNT);
+        var amount = _repaymentAmount + MORE_UaD_AMOUNT;
+        if (amount > GameData.totalScore) return;
+
+        _repaymentAmount = Math.Min(GameData.debtScore, amount);
         SetText();
     }
 
     public override void CursorLeft()
     {
-        _repaymentAmount = Math.Max(0, _repaymentAmount - MORE_UaD_AMOUNT);
+        var amount = _repaymentAmount - MORE_UaD_AMOUNT;
+
+        _repaymentAmount = Math.Max(0, amount);
         SetText();
     }
 

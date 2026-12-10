@@ -37,7 +37,6 @@ public class RequestSelectManager : StageSelectBase
     void Start()
     {
         UpdateTextColor();
-        UpdateTotalScore();
     }
 
     // ãˆÚ“®
@@ -89,12 +88,6 @@ public class RequestSelectManager : StageSelectBase
             requestItems[i].text.fontSize =
                 isSelected ? selectedFontSize : normalFontSize;
         }
-    }
-
-    // Š‹à•\¦
-    private void UpdateTotalScore()
-    {
-        totalScoreText.text = GameData.totalScore + " Gold";
     }
 
     // Œˆ’è
