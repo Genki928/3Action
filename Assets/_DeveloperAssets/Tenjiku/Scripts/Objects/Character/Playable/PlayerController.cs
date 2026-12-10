@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -44,6 +45,8 @@ public class PlayerController : CharacterBase
 
     public event Action OnUseItem;
 
+    private bool moveSoundPlaying = false;
+
     // --- メソッド --- //
     protected override void Start()
     {
@@ -87,8 +90,15 @@ public class PlayerController : CharacterBase
         if (!(vec.x == 0.0f && vec.y == 0.0f))
         {
             _direction = _moveVec;
-           // if(SoundManager.Instance!=null && MoveClip != null)
-                //SoundManager.Instance.PlaySE(MoveClip);
+            if (SoundManager.Instance != null && MoveClip != null)
+            {
+                if (!moveSoundPlaying)
+                {
+                    moveSoundPlaying = true;
+                    SoundManager.Instance.PlaySE(MoveClip);
+                    StartCoroutine(ResetMoveSound());
+                }
+            }
         }
 
         // 動いていれば歩行、止まっていればアイドル
@@ -216,4 +226,11 @@ public class PlayerController : CharacterBase
             return _cooltime == 0.0f;
         }
     }
+
+    private IEnumerator ResetMoveSound()
+    {
+        yield return new WaitForSeconds(MoveClip.length);
+        moveSoundPlaying = false;
+    }
 }
+
