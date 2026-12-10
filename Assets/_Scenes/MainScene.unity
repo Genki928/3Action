@@ -1541,14 +1541,14 @@ MonoBehaviour:
     weight: 4
     spawnStartDay: 1
   - prefab: {fileID: 1652064762787304387, guid: 8e6c853608cab6b4e8845295f9c71098, type: 3}
-    weight: 2
+    weight: 3
     spawnStartDay: 1
   - prefab: {fileID: 1652064762787304387, guid: 47abbfc79f0d5014394ecc7f4b48e41d, type: 3}
-    weight: 1
+    weight: 3
     spawnStartDay: 2
   - prefab: {fileID: 1652064762787304387, guid: 72e93e348a3ee0c41872414d3a7ee492, type: 3}
-    weight: 100
-    spawnStartDay: 0
+    weight: 1
+    spawnStartDay: 3
   _player: {fileID: 850747091121558446, guid: 79c1998ea6936c747860e06b5db104b2, type: 3}
   _camera: {fileID: 1385079603}
   state: {fileID: 935993317}
