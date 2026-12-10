@@ -1516,54 +1516,6 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 3 Day
---- !u!1 &1296806250
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1296806252}
-  - component: {fileID: 1296806251}
-  m_Layer: 0
-  m_Name: Fader
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1296806251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1296806250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2913e07da5194c7478e21313afc8efd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeOutTime: 0.5
-  fadeInTime: 0.5
-  fadeColor: {r: 0, g: 0, b: 0, a: 1}
-  fadeInOnStart: 1
---- !u!4 &1296806252
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1296806250}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.8879366, y: 15.110653, z: -11.21603}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1331255525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2166,6 +2118,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038265861}
   m_CullTransparentMesh: 1
+--- !u!1001 &5519601778677225316
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4805912631586957523, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_Name
+      value: Fader
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.8879366
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 15.110653
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.21603
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615996932962321025, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0cf9a80fc13ce9f49acf12515d357209, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2175,4 +2184,4 @@ SceneRoots:
   - {fileID: 1065566799}
   - {fileID: 1440118473}
   - {fileID: 910960059}
-  - {fileID: 1296806252}
+  - {fileID: 5519601778677225316}

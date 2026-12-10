@@ -15,9 +15,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "CategoryChange",
+                    "name": "RCategoryChange",
                     "type": "Button",
                     "id": "37f828fd-801d-463f-b3e3-8037f1b74899",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "LCategoryChange",
+                    "type": "Button",
+                    "id": "a19f27e3-330a-4eab-a3fa-7efceb81dd5e",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -201,11 +210,11 @@
                 {
                     "name": "",
                     "id": "cbbef0d4-00ef-468e-97a4-45628a653f24",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "CategoryChange",
+                    "action": "RCategoryChange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -216,18 +225,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "CategoryChange",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "11863383-cabc-4c3b-9093-189084f4ea3a",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CategoryChange",
+                    "action": "RCategoryChange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -384,6 +382,28 @@
                     "action": "Round",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "4b10765b-30ae-45ea-aa9e-cbf2a65c9272",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LCategoryChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6f83b084-4665-429d-8988-6f211fa3f020",
+                    "path": "<Gamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LCategoryChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

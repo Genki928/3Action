@@ -26,8 +26,7 @@ public class StageSelectInputManager : MonoBehaviour
     {
         if (!ctx.performed) return;
 
-        _currentStageIndex = Math.Max(++_currentStageIndex, _stages.Count - 1);
-        _currentStage = _stages[_currentStageIndex];
+        _currentStage.Interact();
     }
 
     public void LCategoryChange(InputAction.CallbackContext ctx)
@@ -42,7 +41,8 @@ public class StageSelectInputManager : MonoBehaviour
     {
         if (!ctx.performed) return;
 
-        _currentStage.Interact();
+        _currentStageIndex = Math.Max(++_currentStageIndex, _stages.Count - 1);
+        _currentStage = _stages[_currentStageIndex];
     }
 
     public void Cancel(InputAction.CallbackContext ctx)
