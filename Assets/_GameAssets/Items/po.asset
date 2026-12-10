@@ -24,3 +24,6 @@ MonoBehaviour:
   _canUse: 1
   _canMix: 0
   _itemAbility: []
+  _image:
+    _sprite: {fileID: 0}
+    _priority: 0
