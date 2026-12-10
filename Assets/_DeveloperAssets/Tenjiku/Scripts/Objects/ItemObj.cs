@@ -35,12 +35,12 @@ public class ItemObj : ObjectBase
 
     void FixedUpdate()
     {
-        if (!_onGround) return;
+        //if (!_onGround) return;
 
-        // 初期位置のY座標を基準にサイン波で上下させる
-        timer += Time.deltaTime;
-        float newY = startPos.y + Mathf.Cos(timer * speed) * amplitude;
-        transform.position = new Vector3(startPos.x, newY, startPos.z);
+        //// 初期位置のY座標を基準にサイン波で上下させる
+        //timer += Time.deltaTime;
+        //float newY = startPos.y + Mathf.Cos(timer * speed) * amplitude;
+        //transform.position = new Vector3(startPos.x, newY, startPos.z);
     }
 
     public void Init(ItemStack stack, float cooltime = 3.0f)
