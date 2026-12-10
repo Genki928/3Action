@@ -16,7 +16,7 @@ MonoBehaviour:
   _name: "\u30B3\u30A6\u30E2\u30EA\u306E\u7FBD"
   _lore: 
   _sprite: {fileID: 5274713609904298290, guid: 6f2caf5569739e14bbe0d86b4307b6db, type: 3}
-  _material: {fileID: 0}
+  _material: {fileID: 2100000, guid: 5dcab90ffd0a34b449615a3f1e17f193, type: 2}
   _maxCount: 64
   _value: 0
   _cooltime: 2
