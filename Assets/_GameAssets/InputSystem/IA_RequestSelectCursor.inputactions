@@ -94,6 +94,17 @@
                 },
                 {
                     "name": "",
+                    "id": "f7a3e089-bdde-4b11-a7a4-518335c03e07",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "UP",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "76fe31a8-3e4e-4f70-9fdb-49507d7cce83",
                     "path": "<Keyboard>/downArrow",
                     "interactions": "",
@@ -107,6 +118,17 @@
                     "name": "",
                     "id": "94a93ec4-e9d9-4354-9da8-523b676d3168",
                     "path": "<Gamepad>/leftStick/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DOWN",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1725249c-d756-4d5a-a351-2e9e82f3e412",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -149,8 +171,30 @@
                 },
                 {
                     "name": "",
+                    "id": "0f666fdd-d96b-4967-9fb1-721e0d0aa499",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LCategoryChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "910026ba-9604-4a09-ae66-00f4ae1a9ba8",
                     "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RCategoryChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ba093b1-20ab-462b-97fe-dcd1bf2f2862",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -182,6 +226,17 @@
                 },
                 {
                     "name": "",
+                    "id": "1f03ff47-2528-4ab8-9635-9b6c5d58f751",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RIGHT",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "6fb975c6-6677-4710-82ba-1de84e58c8f0",
                     "path": "<Keyboard>/leftArrow",
                     "interactions": "",
@@ -195,6 +250,17 @@
                     "name": "",
                     "id": "1664d167-b3d8-4f11-b091-af3a8cd231b1",
                     "path": "<Gamepad>/leftStick/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LEFT",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6452ad44-d76d-48ed-8f0e-251b4213df34",
+                    "path": "<Gamepad>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
