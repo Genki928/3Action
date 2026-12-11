@@ -1013,8 +1013,8 @@ GameObject:
   m_Component:
   - component: {fileID: 935993318}
   - component: {fileID: 935993317}
-  - component: {fileID: 935993319}
   - component: {fileID: 935993320}
+  - component: {fileID: 935993319}
   - component: {fileID: 935993321}
   - component: {fileID: 935993322}
   - component: {fileID: 935993323}
@@ -1084,8 +1084,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 017f0fcc6670d56449b83a763bc6e0a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _raidTimerLimit: 60
-  _exploringTimerLimit: 1
+  _raidTimerLimit: 50
+  _exploringTimerLimit: 50
   _phase: 0
   text: {fileID: 1987033045}
   MAX_DAY: 3
@@ -1144,7 +1144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clock: {fileID: 61200150}
   state: {fileID: 935993317}
-  phaseTime: 120
+  phaseTime: 100
 --- !u!114 &935993321
 MonoBehaviour:
   m_ObjectHideFlags: 0
