@@ -50,7 +50,8 @@ public class WeaponUpgradeManager : StageSelectBase
     {
         if (_upgrades[GameData.upgradePoint].RequestGold > GameData.totalScore ||
             GameData.upgradePoint == _upgrades.Count - 1) return;
-        GameData.totalScore -= _upgrades[GameData.upgradePoint++].RequestGold;
+
+        GameData.totalScore -= _upgrades[++GameData.upgradePoint].RequestGold;
         GameData.power = _upgrades[GameData.upgradePoint].Power;
 
         ResetText();

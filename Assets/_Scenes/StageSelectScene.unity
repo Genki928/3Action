@@ -1902,7 +1902,7 @@ MonoBehaviour:
     sceneName: MainScene
     text: {fileID: 886232833}
   totalScoreText: {fileID: 0}
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  normalColor: {r: 0, g: 0, b: 0, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   normalFontSize: 100
   selectedFontSize: 120
