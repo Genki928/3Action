@@ -48,7 +48,7 @@ public class WeaponUpgradeManager : StageSelectBase
 
     public override void Interact()
     {
-        if (_upgrades[GameData.upgradePoint].RequestGold > GameData.totalScore ||
+        if (_upgrades[GameData.upgradePoint + 1].RequestGold > GameData.totalScore ||
             GameData.upgradePoint == _upgrades.Count - 1) return;
 
         GameData.totalScore -= _upgrades[++GameData.upgradePoint].RequestGold;

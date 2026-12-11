@@ -105,10 +105,7 @@ MonoBehaviour:
   FLASH_DURATION: 0.25
   FLASH_BRIGHTNESS: 3
   FLASH_EMISSION: 2
-  _dropItem:
-  - _dropChance: 100
-    _stack: {fileID: 11400000, guid: cb1e1b2427b52e44da73453d4b4ca09b, type: 2}
-    _count: 1
+  _dropItem: []
   _deathEffect: {fileID: 1177370452557509393, guid: 3206d35a761e2ef49b33c882302f3549, type: 3}
   MOVE_SPEED: 1
   KNOCKBACK_POWER: 5

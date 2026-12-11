@@ -25,9 +25,10 @@ public class PotionItem : ItemStack
         }
     }
 
-    public PotionItem(Item item, int count) : base(item, count)
+    public PotionItem(Item item, int count, int value) : base(item, count)
     {
         _item = item;
         _count = count;
+        _value = value;
     }
 }

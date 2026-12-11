@@ -7,7 +7,7 @@ public static class GameData
     public static int selectedDays = 1;
 
     // ƒg[ƒ^ƒ‹‚Ì‹àŠz
-    public static int totalScore = 150;
+    public static int totalScore = 15000;
 
     public static int debtScore = 1000;
 

@@ -82,8 +82,24 @@ public class Cauldron : MonoBehaviour
         foreach (var slot in _slot)
             slot.SetImage(null, new(1.0f, 1.0f, 1.0f, 1.0f));
 
+        // 価値
+        int value = 0;
+        foreach (var item in _items)
+            value -= item.Value;
+
+        //
+        //Sprite sprite;
+        //for (int i = 0; i < _items.Count; i++)
+        //{
+        //    if ((int)_items[i].Priority > pri)
+        //    {
+        //        if (_items[i].ItemAbility.Exists(x => x is AbilityAssetThrowRange))
+
+        //    }
+        //}
+
         // アイテム作成
-        PotionItem craft = new(returnItem, 1);
+        PotionItem craft = new(returnItem, 1, value);
         foreach (var item in _items)
         {
             if (item.ItemAbility == null) continue;

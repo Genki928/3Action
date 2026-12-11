@@ -50,7 +50,7 @@ public class ResultManager : MonoBehaviour
         {
             if (item.Item == null) continue;
 
-            score += item.Item.Value * item.Count;
+            score += item.Value * item.Count;
         }
         return score;
     }

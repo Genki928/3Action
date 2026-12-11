@@ -49,13 +49,15 @@ public class ItemStack
     public Item Item => _item;
     public int Count => _count;
     public List<ItemAbility> Ability => _ability;
-    public virtual Sprite Sprite => _sprite ?? _item.Sprite;
+    public virtual Sprite Sprite => _sprite;
+    public int Value => _value;
 
     // --- メンバ変数 ---
     [SerializeField] protected Item _item;
     [SerializeField] protected int _count = 1;
     protected List<ItemAbility> _ability;
     protected Sprite _sprite;
+    protected int _value;
 
     // --- コンストラクタ ---
     public ItemStack(Item item, int count = 1)
@@ -64,6 +66,7 @@ public class ItemStack
 
         _item = item;
         _count = count;
+        _value = item.Value;
 
         // 画像の設定
         _sprite = Item.Sprite;
