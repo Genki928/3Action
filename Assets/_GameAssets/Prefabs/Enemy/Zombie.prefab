@@ -54,10 +54,10 @@ MonoBehaviour:
   FLASH_BRIGHTNESS: 3
   FLASH_EMISSION: 2
   _dropItem:
-  - _dropChance: 70
+  - _dropChance: 5
     _stack: {fileID: 11400000, guid: 57bdf8fa3989d34459f0a2d635d142e3, type: 2}
     _count: 1
-  - _dropChance: 70
+  - _dropChance: 90
     _stack: {fileID: 11400000, guid: f0921b42d09899c4aaac077ba71a3628, type: 2}
     _count: 1
   - _dropChance: 20

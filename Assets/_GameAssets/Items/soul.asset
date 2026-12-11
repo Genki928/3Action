@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 145a8c5155f1b434d928ec5c95a6d6bb, type: 3}
+  m_Name: soul
+  m_EditorClassIdentifier: 
+  _id: 102
+  _name: "\u304A\u3070\u3051\u306E\u9B42"
+  _lore: "\u30FB\u6CBB\u7652\n\u30FB\u9AD8\u984D\u3067\u58F2\u308C\u308B"
+  _sprite: {fileID: 2911342428305330059, guid: fb7eef47fca303345b5c01883b018134, type: 3}
+  _material: {fileID: 2100000, guid: ff55e33926da8f243a13ebcf37e63da5, type: 2}
+  _maxCount: 64
+  _value: 50
+  _cooltime: 2
+  _once: 1
+  _canUse: 1
+  _canMix: 1
+  _itemAbility:
+  - {fileID: 11400000, guid: 686e96a1251fc7d439314c4813ff8b29, type: 2}
+  _image: {fileID: 0}
+  _priority: 3

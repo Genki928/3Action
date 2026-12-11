@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class PhaseResultState : ExploringStateBase
 {
     public override void Enter(LegStateManager stateManager)

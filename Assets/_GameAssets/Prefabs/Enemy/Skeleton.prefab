@@ -50,7 +50,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e25040095ffbdec4db81aa35a57055ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _dropItem: []
+  FLASH_DURATION: 0.25
+  FLASH_BRIGHTNESS: 3
+  FLASH_EMISSION: 2
+  _dropItem:
+  - _dropChance: 30
+    _stack: {fileID: 11400000, guid: e989d86244851e547bdb024d5dbe42ec, type: 2}
+    _count: 1
   _deathEffect: {fileID: 1177370452557509393, guid: 3206d35a761e2ef49b33c882302f3549, type: 3}
   MOVE_SPEED: 3
   KNOCKBACK_POWER: 5
@@ -67,8 +73,6 @@ MonoBehaviour:
   FLEE_SPEED_RATE: 1
   FLEE_FADE_DELAY: 5
   FLEE_FADE_DURATION: 2
-  HIT_STOP_DURATION: 0.08
-  HIT_STOP_SCALE: 0.05
   PARTICLE_COUNT: 120
   PARTICLE_COLOR: {r: 0.18, g: 0.18, b: 0.18, a: 1}
   PARTICLE_LIFE_MIN: 1.2
