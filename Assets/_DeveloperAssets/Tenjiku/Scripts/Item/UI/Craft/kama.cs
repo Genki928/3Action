@@ -85,31 +85,39 @@ public class Cauldron : MonoBehaviour
         // 価値
         int value = 0;
         foreach (var item in _items)
-            value -= item.Value;
+            value += item.Value;
+        int valueF = (int)(value * 1.2f);
+
+        // 描画
+        PotionGraphic graphic = new()
+        {
+            Priority = PotionPriority.None,
+            Image = null
+        };
+
+        foreach (var potion in _items)
+        {
+            if (potion.Graphic.Priority > graphic.Priority)
+            {
+                graphic.Priority = potion.Graphic.Priority;
+                graphic.Image = potion.Graphic.Image;
+            }
+        }
 
         //
-        //Sprite sprite;
-        //for (int i = 0; i < _items.Count; i++)
-        //{
-        //    if ((int)_items[i].Priority > pri)
-        //    {
-        //        if (_items[i].ItemAbility.Exists(x => x is AbilityAssetThrowRange))
-
-        //    }
-        //}
-
-        // アイテム作成
-        PotionItem craft = new(returnItem, 1, value);
+        List<ItemAbility> abiList = new();
         foreach (var item in _items)
         {
             if (item.ItemAbility == null) continue;
 
             // 素材が持つ効能をポーションに入れていく
             foreach (var ability in item.ItemAbility)
-            {
-                craft.AddAbility(ability);
-            }
+                abiList.Add(ability);
         }
+
+        // アイテム作成
+        PotionItem craft = new(returnItem, 1);
+        craft.AddComponent(new() { value = valueF, ability = abiList, graphic = graphic });
 
         _items = new();
         foreach (var slot in _slot)

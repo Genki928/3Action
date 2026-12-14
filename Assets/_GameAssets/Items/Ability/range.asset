@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18239faf620e0449a3af63cd9ca90af, type: 3}
   m_Name: range
   m_EditorClassIdentifier: 
-  _throwRange: 1
+  _throwRange: 3
   _potionSprites: {fileID: 5793586284758688501, guid: 3ee8637a5aecb9544ae1ed968c947640, type: 3}

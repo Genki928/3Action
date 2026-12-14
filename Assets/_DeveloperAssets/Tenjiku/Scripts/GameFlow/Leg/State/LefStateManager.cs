@@ -84,6 +84,8 @@ public class LegStateManager : StateManagerBase<LegStateManager, IExploringState
 
     void TextUpdata()
     {
+        if (text == null) return;
+
         text.text = $"{Phase+1}“ú–Ú";
     }
 }

@@ -18,8 +18,7 @@ public class Item : ScriptableObject
     public List<ItemAbility> ItemAbility => _itemAbility;
     public float Cooltime => _cooltime;
     public bool CanMix => _canMix;
-    public PotionImage Image => _image;
-    public PotionPriority Priority => _priority;
+    public PotionGraphic Graphic => _graphic;
 
     // --- メンバ変数 ---
     [Header("▼ 概要")]
@@ -37,8 +36,7 @@ public class Item : ScriptableObject
     [SerializeField] protected bool _canUse = true;
     [SerializeField] protected bool _canMix = true;
     [SerializeField] protected List<ItemAbility> _itemAbility;  //インタラクト
-    [SerializeField] protected PotionImage _image;
-    [SerializeField] protected PotionPriority _priority;
+    [SerializeField] PotionGraphic _graphic = new() { Priority = PotionPriority.None };
 }
 
 
@@ -94,11 +92,6 @@ public class ItemStack
         //_count = Math.Min(_count + add, _item.MaxCount);
         //return _count == _item.MaxCount;
         _count = _count + add;
-    }
-
-    public void AddAbility(ItemAbility assets)
-    {
-        _ability.Add(assets);
     }
 }
 

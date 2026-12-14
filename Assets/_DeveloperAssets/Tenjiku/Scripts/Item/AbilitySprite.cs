@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Item/PotionImage")]
@@ -14,8 +15,16 @@ public class PotionImage : ScriptableObject
 
 public enum PotionPriority
 {
+    None,
     Heal,
     Damage,
     Speed,
     Power,
+}
+
+[Serializable]
+public struct PotionGraphic
+{
+    public PotionPriority Priority;
+    public PotionImage Image;
 }

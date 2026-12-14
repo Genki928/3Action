@@ -84,7 +84,6 @@ public class Inventory
                 // ƒAƒCƒeƒ€‚ğ‘‰Á
                 _items[EmptySlotIndex[i]] = stack;
                 OnGetItem?.Invoke(this);
-                Debug.Log(stack.Ability.Count);
                 return;
             }
             else

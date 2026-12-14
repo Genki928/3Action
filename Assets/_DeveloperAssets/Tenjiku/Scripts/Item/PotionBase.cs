@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class PotionItem : ItemStack
 {
@@ -15,20 +16,37 @@ public class PotionItem : ItemStack
             return total;
         }
     }
-    public override Sprite Sprite
-    {
-        get
-        {
-            foreach (var ability in _ability)
-                if (ability is AbilityAssetThrowRange range) return range.Sprite;
-            return _sprite;
-        }
-    }
 
-    public PotionItem(Item item, int count, int value) : base(item, count)
+    PotionImage _image;
+
+    public PotionItem(Item item, int count) : base(item, count)
     {
         _item = item;
         _count = count;
-        _value = value;
     }
+
+    public void AddComponent(PotionComponent component)
+    {
+        _value = component.value;
+        _image = component.graphic.Image;
+        _ability = component.ability;
+
+        if (_ability != null && _ability.Exists(x => x is AbilityAssetThrowRange))
+        {
+            _sprite = _image.SprashSprite;
+            Debug.Log(_sprite.name);
+        }
+        else
+        {
+            Debug.Log("fail");
+            _sprite = _image.Sprite;
+        }
+    }
+}
+
+public struct PotionComponent
+{
+    public int value;
+    public List<ItemAbility> ability;
+    public PotionGraphic graphic;
 }

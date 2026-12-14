@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 145a8c5155f1b434d928ec5c95a6d6bb, type: 3}
   m_Name: BatWing
   m_EditorClassIdentifier: 
-  _id: 0
+  _id: 100
   _name: "\u30B3\u30A6\u30E2\u30EA\u306E\u7FBD"
   _lore: "\u30FB\u6295\u64F2\u3092\u53EF\u80FD\u306B\u3059\u308B"
   _sprite: {fileID: 5274713609904298290, guid: 6f2caf5569739e14bbe0d86b4307b6db, type: 3}
@@ -23,7 +23,7 @@ MonoBehaviour:
   _once: 0
   _canUse: 0
   _canMix: 1
-  _itemAbility: []
-  _image:
-    _sprite: {fileID: 0}
-    _priority: 0
+  _itemAbility:
+  - {fileID: 11400000, guid: 0d6fbce041a46324e96c6b5cb4269e35, type: 2}
+  _image: {fileID: 0}
+  _priority: 0
