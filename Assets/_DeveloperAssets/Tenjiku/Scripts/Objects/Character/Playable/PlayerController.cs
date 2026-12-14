@@ -57,7 +57,7 @@ public class PlayerController : CharacterBase
         // ステータス設定
         _moveSpeed = new(MOVE_SPEED);
         _power = new(GameData.power);
-        _health = new(START_HEALTH, 4);
+        _health = new(GameData.health, GameData.health);
 
         // 被弾イベント登録
         _health.OnDamage += OnDamaged;

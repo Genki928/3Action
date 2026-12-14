@@ -13,4 +13,7 @@ public static class GameData
 
     public static int upgradePoint = 0;
     public static int power = 1;
+
+    public static int upgradeHealthPoint = 0;
+    public static int health = 3;
 }
