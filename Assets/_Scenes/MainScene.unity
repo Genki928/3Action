@@ -1241,7 +1241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _raidTimerLimit: 60
-  _exploringTimerLimit: 60
+  _exploringTimerLimit: 1
   _phase: 0
   text: {fileID: 1987033045}
   MAX_DAY: 3
@@ -1985,11 +1985,32 @@ MonoBehaviour:
   _camera: {fileID: 1385079603}
   state: {fileID: 935993317}
   _stageBoundary: {fileID: 935993322}
-  _interval: 0.5
   _maxEnemies: 50
   _minSpawnDistance: 10
   _viewMargin: 0.1
   _stageMargin: 3
+  _dailySettings:
+  - day: 0
+    maxSpawnCount: 30
+    interval: 2
+  - day: 1
+    maxSpawnCount: 50
+    interval: 1
+  - day: 2
+    maxSpawnCount: 50
+    interval: 0.5
+  - day: 3
+    maxSpawnCount: 75
+    interval: 0.5
+  - day: 4
+    maxSpawnCount: 100
+    interval: 0.5
+  - day: 5
+    maxSpawnCount: 125
+    interval: 0.5
+  - day: 6
+    maxSpawnCount: 150
+    interval: 0.1
   _groundMask:
     serializedVersion: 2
     m_Bits: 4294967295

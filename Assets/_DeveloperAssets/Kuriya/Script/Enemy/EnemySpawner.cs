@@ -15,6 +15,23 @@ public class EnemySpawnEntry
     public int spawnStartDay = 0;
 }
 
+// 日ごとの出現設定
+[System.Serializable]
+public class DailySpawnSetting
+{
+    [Header("日数")]
+    [Min(0)]
+    public int day = 0;
+
+    [Header("1日の出現上限")]
+    [Min(0)]
+    public int maxSpawnCount = 10;
+
+    [Header("出現間隔")]
+    [Min(0.1f)]
+    public float interval = 3f;
+}
+
 public class EnemySpawner : MonoBehaviour
 {
     [Header("▼ 出す敵")]
@@ -27,11 +44,13 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] StageBoundary _stageBoundary;
 
     [Header("▼ 出現ルール")]
-    [SerializeField] float _interval = 3f;
     [SerializeField] int _maxEnemies = 10;
     [SerializeField] float _minSpawnDistance = 10f;
     [SerializeField] float _viewMargin = 0.1f;
     [SerializeField] float _stageMargin = 3f;
+
+    [Header("▼ 日ごとの出現設定")]
+    [SerializeField] List<DailySpawnSetting> _dailySettings = new();
 
     [Header("▼ 地面判定")]
     [SerializeField] LayerMask _groundMask = ~0;
@@ -47,7 +66,10 @@ public class EnemySpawner : MonoBehaviour
 
     readonly List<GameObject> _alive = new();
 
+    // 出現管理
     float _spawnTimer;
+    int _dailySpawnCount = 0;
+    int _currentDay = -1;
 
     void Awake()
     {
@@ -65,20 +87,69 @@ public class EnemySpawner : MonoBehaviour
             _enemies.Count == 0)
             return;
 
+        // 日数が変わったら出現数とタイマーをリセット
+        if (_currentDay != state.Phase)
+        {
+            _currentDay = state.Phase;
+            _dailySpawnCount = 0;
+            _spawnTimer = 0f;
+
+            Debug.Log($"スポーン設定更新: {_currentDay}日目");
+        }
+
+        // 生存している敵を更新
         _alive.RemoveAll(e => e == null);
 
+        // 現在の日の設定を取得
+        DailySpawnSetting setting = GetDailySetting();
+
+        if (setting == null)
+            return;
+
+        // 1日の出現上限
+        if (_dailySpawnCount >= setting.maxSpawnCount)
+            return;
+
+        // 同時出現数の上限
         if (_alive.Count >= _maxEnemies)
             return;
 
+        // 出現間隔
         _spawnTimer += Time.deltaTime;
 
-        if (_spawnTimer < _interval)
+        if (_spawnTimer < setting.interval)
             return;
 
         if (TrySpawn())
         {
             _spawnTimer = 0f;
+            _dailySpawnCount++;
+
+            Debug.Log(
+                $"本日の出現数: {_dailySpawnCount} / " +
+                $"{setting.maxSpawnCount}"
+            );
         }
+    }
+
+    // ---- 日ごとの設定取得 ----
+    DailySpawnSetting GetDailySetting()
+    {
+        DailySpawnSetting result = null;
+
+        foreach (var setting in _dailySettings)
+        {
+            if (setting == null)
+                continue;
+
+            if (state.Phase < setting.day)
+                continue;
+
+            if (result == null || setting.day > result.day)
+                result = setting;
+        }
+
+        return result;
     }
 
     // ---- 敵の生成 ----
@@ -198,7 +269,9 @@ public class EnemySpawner : MonoBehaviour
                 continue;
 
             // 地面の位置を取得
-            if (!TryGetGroundPosition(candidate, out Vector3 groundPos))
+            if (!TryGetGroundPosition(
+                candidate,
+                out Vector3 groundPos))
                 continue;
 
             pos = groundPos;
@@ -237,14 +310,17 @@ public class EnemySpawner : MonoBehaviour
         foreach (var hit in hits)
         {
             // StageBoundary自身の壁は無視
-            if (hit.collider.transform.IsChildOf(_stageBoundary.transform))
+            if (hit.collider.transform.IsChildOf(
+                _stageBoundary.transform))
                 continue;
 
             if (hit.distance >= nearest)
                 continue;
 
             // 急な斜面を避ける
-            if (Vector3.Angle(hit.normal, Vector3.up) > _maxSlopeAngle)
+            if (Vector3.Angle(
+                hit.normal,
+                Vector3.up) > _maxSlopeAngle)
                 continue;
 
             nearest = hit.distance;

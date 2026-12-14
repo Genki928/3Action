@@ -21,7 +21,7 @@ public class PlayerController : CharacterBase
 
     [Header("▼ Physics")]
     [SerializeField] float MOVE_SPEED = 5.0f;
-    [SerializeField] int START_HEALTH = 4;
+    [SerializeField] int START_HEALTH = 3;
     Vector3 _direction;
 
     [Header("▼ Interact")]
@@ -54,10 +54,28 @@ public class PlayerController : CharacterBase
     {
         base.Start();
 
+        // 初期体力が設定されていない場合
+        if (GameData.maxHealth <= 0)
+            GameData.maxHealth = START_HEALTH;
+
+        if (GameData.health <= 0)
+            GameData.health = GameData.maxHealth;
+
+        // 最大体力を超えないように調整
+        GameData.health = Mathf.Min(
+            GameData.health,
+            GameData.maxHealth
+        );
+
         // ステータス設定
         _moveSpeed = new(MOVE_SPEED);
         _power = new(GameData.power);
-        _health = new(GameData.health, GameData.health);
+
+        // 現在体力と最大体力を分けて設定
+        _health = new(
+            GameData.health,
+            GameData.maxHealth
+        );
 
         // 被弾イベント登録
         _health.OnDamage += OnDamaged;
@@ -88,7 +106,6 @@ public class PlayerController : CharacterBase
         if (_isKnockBack)
             return;
 
-        // ベクトルの補正
         var vec = _isPaused ? 0.0f : _moveSpeed.Value;
 
         _rigidbody.linearVelocity = _moveVec * vec;
@@ -100,7 +117,6 @@ public class PlayerController : CharacterBase
 
     public void Move(InputAction.CallbackContext ctx)
     {
-        // 移動ベクトルの保存
         var vec = ctx.ReadValue<Vector2>();
 
         _moveVec = new(vec.x, 0.0f, vec.y);
@@ -122,14 +138,11 @@ public class PlayerController : CharacterBase
             }
         }
 
-        // 動いていれば歩行、止まっていればアイドル
         _anim.Play(vec == Vector2.zero ? "Idle" : "Walk");
 
-        // 横入力がないときは、直前の向きを保つ
         if (vec.x == 0.0f)
             return;
 
-        // 右入力のとき反転
         _anim.SetFlip(vec.x > 0.0f);
     }
 
@@ -139,13 +152,11 @@ public class PlayerController : CharacterBase
 
     void OnDamaged()
     {
-        // ダメージSE
         if (SoundManager.Instance != null && DamageClip != null)
         {
             SoundManager.Instance.PlaySE(DamageClip);
         }
 
-        // 被弾時の点滅
         StartFlash();
     }
 
@@ -155,11 +166,9 @@ public class PlayerController : CharacterBase
 
     public void Interact(InputAction.CallbackContext ctx)
     {
-        // ボタンを押した瞬間の1回だけ処理する
         if (!ctx.performed || _isPaused || _isOpen)
             return;
 
-        // 自分の周りにあるものを調べる
         var hits = Physics.OverlapSphere(
             transform.position,
             INTERACT_RANGE
@@ -174,17 +183,14 @@ public class PlayerController : CharacterBase
             }
         }
 
-        // アイテムを持っていない、またはクールタイム中なら中断
         var handItem = _inventoryManager.MainhandItem;
 
         if (handItem == null ||
             _cooltime.Exists(x => x.Item == handItem.Item.Id))
             return;
 
-        // 飛距離を持つポーションなら投擲
         if (handItem is PotionItem potion && potion.ThrowRange > 0.0f)
         {
-            // 生成
             Vector3 pos = new(
                 transform.position.x,
                 transform.position.y + 1.0f,
@@ -197,7 +203,6 @@ public class PlayerController : CharacterBase
                 Quaternion.identity
             );
 
-            // ベクトル、効果の受け渡し
             var range = potion.ThrowRange;
 
             Vector3 vec = new(
@@ -208,7 +213,6 @@ public class PlayerController : CharacterBase
 
             obj.SetAbility(vec, handItem.Ability);
 
-            // 終了
             _inventory.RemoveItem(
                 _inventoryManager.MainhandIndexOfSlot,
                 1
@@ -219,11 +223,9 @@ public class PlayerController : CharacterBase
             return;
         }
 
-        // 実行時効果を持たない、または使用不可なら中断
         if (handItem?.Ability == null || !handItem.Item.CanUse)
             return;
 
-        // メインハンドに持つアイテムの実行時処理
         bool check = false;
 
         InteractContext ictx = new(this);
@@ -237,7 +239,6 @@ public class PlayerController : CharacterBase
             }
         }
 
-        // 使い切りなら減少
         if (check)
         {
             _cooltime.Add(
@@ -296,7 +297,6 @@ public class PlayerController : CharacterBase
 
         _inventory.OnOverItem += ItemOver;
 
-        // 再有効化された場合もイベントを登録
         if (_health != null)
         {
             _health.OnDamage -= OnDamaged;
@@ -310,7 +310,6 @@ public class PlayerController : CharacterBase
 
         _inventory.OnOverItem -= ItemOver;
 
-        // イベント解除
         if (_health != null)
         {
             _health.OnDamage -= OnDamaged;
@@ -335,7 +334,6 @@ public class PlayerController : CharacterBase
             _cooltime = cooltime;
         }
 
-        /// <returns>時間切れならtrue</returns>
         public bool CooltimeUpdate(float deltaTime)
         {
             _cooltime = Mathf.Max(

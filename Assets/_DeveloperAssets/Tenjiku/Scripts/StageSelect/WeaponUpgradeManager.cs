@@ -84,7 +84,6 @@ public class WeaponUpgradeManager : StageSelectBase
         UpdateTextColor();
     }
 
-    // 上移動
     public override void CursorUp()
     {
         _arrowPos--;
@@ -95,7 +94,6 @@ public class WeaponUpgradeManager : StageSelectBase
         UpdateTextColor();
     }
 
-    // 下移動
     public override void CursorDown()
     {
         _arrowPos++;
@@ -106,7 +104,10 @@ public class WeaponUpgradeManager : StageSelectBase
         UpdateTextColor();
     }
 
+    // =====================================================
     // 攻撃力強化
+    // =====================================================
+
     void UpgradePower()
     {
         if (GameData.upgradePoint >= _upgrades.Count - 1)
@@ -123,7 +124,10 @@ public class WeaponUpgradeManager : StageSelectBase
         GameData.power = _upgrades[nextPoint].Value;
     }
 
+    // =====================================================
     // 体力強化
+    // =====================================================
+
     void UpgradeHealth()
     {
         if (GameData.upgradeHealthPoint >= _healthUpgrades.Count - 1)
@@ -137,10 +141,20 @@ public class WeaponUpgradeManager : StageSelectBase
         GameData.totalScore -= _healthUpgrades[nextPoint].RequestGold;
         GameData.upgradeHealthPoint = nextPoint;
 
-        GameData.health = _healthUpgrades[nextPoint].Value;
+        // 初期最大体力3 + 強化段階
+        GameData.maxHealth = 3 + GameData.upgradeHealthPoint;
+
+        // 強化した分だけ現在体力も回復
+        GameData.health = Mathf.Min(
+            GameData.health + 1,
+            GameData.maxHealth
+        );
     }
 
+    // =====================================================
     // テキスト更新
+    // =====================================================
+
     void ResetText()
     {
         // 攻撃力
@@ -152,7 +166,7 @@ public class WeaponUpgradeManager : StageSelectBase
             ? _upgrades[GameData.upgradePoint + 1].RequestGold.ToString()
             : "--- MAX ---";
 
-        _power.text = "武器を鍛える";// + _upgrades[GameData.upgradePoint].Value;
+        _power.text = "武器を鍛える";
 
         // 体力
         _healthUpgradePoint.text = GameData.upgradeHealthPoint == 0
@@ -163,12 +177,15 @@ public class WeaponUpgradeManager : StageSelectBase
             ? _healthUpgrades[GameData.upgradeHealthPoint + 1].RequestGold.ToString()
             : "--- MAX ---";
 
-        _health.text = "訓練を受ける";// + _healthUpgrades[GameData.upgradeHealthPoint].Value;
+        _health.text = "訓練を受ける";
 
         NotifyStage();
     }
 
-    // 選択中のテキストを変更
+    // =====================================================
+    // 選択中のテキスト変更
+    // =====================================================
+
     void UpdateTextColor()
     {
         Text[] texts =
@@ -183,7 +200,9 @@ public class WeaponUpgradeManager : StageSelectBase
 
             bool selected = i == _arrowPos;
 
-            texts[i].color = selected ? _selectedColor : _normalColor;
+            texts[i].color = selected
+                ? _selectedColor
+                : _normalColor;
 
             texts[i].fontSize = selected
                 ? _selectedFontSize
@@ -193,16 +212,13 @@ public class WeaponUpgradeManager : StageSelectBase
 
     public override void Cancel()
     {
-        ;
     }
 
     public override void CursorRight()
     {
-        ;
     }
 
     public override void CursorLeft()
     {
-        ;
     }
 }
