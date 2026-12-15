@@ -33,6 +33,7 @@ public class PotionItem : ItemStack
         _image = component.graphic.Image;
         _ability = component.ability;
 
+        if (_image == null) return;
         if (_ability != null && _ability.Exists(x => x is AbilityAssetThrowRange))
         {
             _sprite = _image.SprashSprite;

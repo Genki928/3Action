@@ -72,6 +72,6 @@ public class ResultManager : MonoBehaviour
             yield return null;
         }
         nowScoreText.text = nowScore + "Gold";
-        GameData.totalScore = nowScore;
+        GameData.totalScore += nowScore;
     }
 }
