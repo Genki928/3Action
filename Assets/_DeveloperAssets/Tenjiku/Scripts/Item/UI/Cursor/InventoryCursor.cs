@@ -111,7 +111,7 @@ public class InventoryCursor : CursorBase
         }
     }
 
-    public void Throw()
+    public override void SubInteract()
     {
         if (_currentSlot.Stack.Item == null || _ui.Cauldron.IsMax) return;
 

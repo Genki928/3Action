@@ -34,22 +34,25 @@ public class CursorManager : ObjectBase
     public void SetCategory(bool value)
     {
         _isInventory = value;
+        if (_isInventory) _currentCursor = _invCursor;
+        else _currentCursor = _craCursor;
     }
 
     public void CursorUp(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || !_isOpen) return;
 
-        if (_isInventory && _isOpen) _currentCursor.CursorUp();
+        _currentCursor.CursorUp();
+
         // •`‰æ
         Draw();
     }
 
     public void CursorDown(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || !_isOpen) return;
 
-        if (_isInventory && _isOpen) _currentCursor.CursorDown();
+        _currentCursor.CursorDown();
 
         // •`‰æ
         Draw();
@@ -57,9 +60,9 @@ public class CursorManager : ObjectBase
 
     public void CursorRight(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || !_isOpen) return;
 
-        if (_isInventory && _isOpen) _currentCursor.CursorRight();
+        _currentCursor.CursorRight();
 
         // •`‰æ
         Draw();
@@ -67,9 +70,9 @@ public class CursorManager : ObjectBase
 
     public void CursorLeft(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || !_isOpen) return;
 
-        if (_isInventory && _isOpen) _currentCursor.CursorLeft();
+        _currentCursor.CursorLeft();
 
         // •`‰æ
         Draw();
@@ -84,24 +87,21 @@ public class CursorManager : ObjectBase
     {
         if (!ctx.performed || !_isOpen || _isPaused) return;
 
-        if (_isInventory) _invCursor.Interact();
+        _currentCursor.Interact();
     }
 
     public void SubInteract(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed || !_isOpen || _isPaused) return;
 
-        if (_isInventory)
-        {
-            _invCursor.Throw();
-        }
+        _currentCursor.SubInteract();
     }
 
     public void LMoveHotbar(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || _isOpen) return;
 
-        if (!_isOpen && _isInventory) _currentCursor.CursorLeft();
+        if (_currentCursor is InventoryCursor inv) inv.CursorLeft();
 
         // •`‰æ
         Draw();
@@ -109,9 +109,9 @@ public class CursorManager : ObjectBase
 
     public void RMoveHotbar(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused) return;
+        if (!ctx.performed || _isPaused || _isOpen) return;
 
-        if (!_isOpen && _isInventory) _currentCursor.CursorRight();
+        if (_currentCursor is InventoryCursor inv) inv.CursorRight();
 
         // •`‰æ
         Draw();

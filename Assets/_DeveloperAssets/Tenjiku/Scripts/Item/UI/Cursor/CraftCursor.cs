@@ -3,6 +3,7 @@ using UnityEngine;
 public class CraftCursor : CursorBase
 {
     [SerializeField] Cauldron _cauldron;
+    CraftSlot _currentSlot;
 
     void Update()
     {
@@ -33,6 +34,11 @@ public class CraftCursor : CursorBase
         ;
     }
 
+    public override void SubInteract()
+    {
+        _cauldron.ReturnItem();
+    }
+
     public override void UIClosed()
     {
         ;
@@ -44,5 +50,15 @@ public class CraftCursor : CursorBase
         if (!isMix) return;
 
         _ui.Inventory.AddItem(stack);
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
     }
 }

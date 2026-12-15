@@ -100,11 +100,18 @@ public class InventoryManager : ObjectBase
         _itemLore.SetLore(stack);
     }
 
+    void ReceiveItem(List<Item> items)
+    {
+        foreach (var item in items)
+            _player.Inventory.AddItem(new(item, 1));
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();
         _player.Inventory.OnGetItem += Draw;
         _player.OnUseItem += ChangedInventory;
+        _cauldron.OnReturnItem += ReceiveItem;
     }
 
     protected override void OnDisable()
@@ -112,6 +119,7 @@ public class InventoryManager : ObjectBase
         base.OnDisable();
         _player.Inventory.OnGetItem -= Draw;
         _player.OnUseItem -= ChangedInventory;
+        _cauldron.OnReturnItem -= ReceiveItem;
     }
 }
 

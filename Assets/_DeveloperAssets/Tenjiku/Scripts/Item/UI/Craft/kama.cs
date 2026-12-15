@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,6 +23,8 @@ public class Cauldron : MonoBehaviour
     Vector2 _currentDir = Vector2.zero;
     float _totalMixAngle = 0.0f;
     float _AngleResetTimer = 0.0f;
+
+    public event Action<List<Item>> OnReturnItem;
 
     void Start()
     {
@@ -124,5 +127,13 @@ public class Cauldron : MonoBehaviour
             slot.SetImage(null, new(1.0f, 1.0f, 1.0f, 0.0f));
 
         return craft;
+    }
+
+    public void ReturnItem()
+    {
+        OnReturnItem?.Invoke(_items);
+        _items = new();
+        foreach (var slot in _slot)
+            slot.SetImage(null, new(1.0f, 1.0f, 1.0f, 0.0f));
     }
 }

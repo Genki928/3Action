@@ -24,6 +24,9 @@ public abstract class CursorBase : MonoBehaviour
     /// <summary> ƒJ[ƒ\ƒ‹Œˆ’è </summary>
     public abstract void Interact();
 
+    /// <summary> sub </summary>
+    public abstract void SubInteract();
+
     /// <summary> UI‚ğ•Â‚¶‚½‚Ìˆ— </summary>
     public abstract void UIClosed();
 
