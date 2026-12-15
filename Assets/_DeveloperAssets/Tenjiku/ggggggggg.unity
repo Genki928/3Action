@@ -1102,8 +1102,15 @@ MonoBehaviour:
   _raidTimerLimit: 30
   _exploringTimerLimit: 1
   _phase: 0
-  text: {fileID: 0}
   MAX_DAY: 3
+  text: {fileID: 0}
+  clearOverlay: {fileID: 0}
+  clearText: {fileID: 0}
+  SLOW_MOTION_DURATION: 1.5
+  SLOW_MOTION_SCALE: 0.15
+  CLEAR_FADE_DURATION: 1.5
+  TEXT_FADE_DURATION: 1
+  CLEAR_DISPLAY_DURATION: 2
 --- !u!4 &935993318
 Transform:
   m_ObjectHideFlags: 0
@@ -1610,11 +1617,11 @@ MonoBehaviour:
   _camera: {fileID: 1385079603}
   state: {fileID: 935993317}
   _stageBoundary: {fileID: 935993322}
-  _interval: 0.5
   _maxEnemies: 50
   _minSpawnDistance: 10
   _viewMargin: 0.1
   _stageMargin: 3
+  _dailySettings: []
   _groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1800,6 +1807,18 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 491425082}
+    - target: {fileID: 3172801086791773176, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
+      propertyPath: _startItem.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172801086791773176, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
+      propertyPath: _startItem.Array.data[1]._item
+      value: 
+      objectReference: {fileID: 11400000, guid: ff7c5437d894fa643a48f49be17c6dad, type: 2}
+    - target: {fileID: 3172801086791773176, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
+      propertyPath: _startItem.Array.data[1]._count
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6090340904869874786, guid: fdb2cfa557e53694c96fc936edef9f3d, type: 3}
       propertyPath: m_Name
       value: Inventory 1
