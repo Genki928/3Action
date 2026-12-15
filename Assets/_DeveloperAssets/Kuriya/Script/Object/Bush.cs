@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 
 public class Bush : InteractObj
@@ -7,14 +8,21 @@ public class Bush : InteractObj
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private Material normalMaterial;
     [SerializeField] private Material collectedMaterial;
+
+    [Header("Item")]
     [SerializeField] ItemStack _itemData;
+
+    [Header("Respawn")]
+    [SerializeField] float RESPAWN_TIME = 120.0f;
+
+    Coroutine _respawnCoroutine;
 
     /// <summary>
     /// 茂みからアイテムを取得する
     /// </summary>
     public override bool Interact()
     {
-        // すでに取得していたらreturnで返す
+        // すでに取得していたらreturn
         if (_isCollected)
         {
             return false;
@@ -25,12 +33,33 @@ public class Bush : InteractObj
         // マテリアルを変更
         meshRenderer.sharedMaterial = collectedMaterial;
 
-        // ドロップ
-        //inventory.AddItem(new(_itemData));
-        ItemGenerator.Instance.ItemGenerate(transform.position, new(_itemData.Item, _itemData.Count));
-        //SoundManager.Instance.PlaySE(BushClip);//ブッシュ壊したときの音
+        // アイテムをドロップ
+        ItemGenerator.Instance.ItemGenerate(
+            transform.position,
+            new(_itemData.Item, _itemData.Count)
+        );
+
+        // 復活処理を開始
+        if (_respawnCoroutine != null)
+        {
+            StopCoroutine(_respawnCoroutine);
+        }
+
+        _respawnCoroutine = StartCoroutine(RespawnBush());
 
         return true;
+    }
+
+    /// <summary>
+    /// 一定時間後に茂みを復活させる
+    /// </summary>
+    IEnumerator RespawnBush()
+    {
+        yield return new WaitForSeconds(RESPAWN_TIME);
+
+        ResetBush();
+
+        _respawnCoroutine = null;
     }
 
     /// <summary>
