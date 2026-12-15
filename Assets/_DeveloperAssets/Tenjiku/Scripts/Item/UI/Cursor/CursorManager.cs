@@ -38,9 +38,14 @@ public class CursorManager : ObjectBase
         else _currentCursor = _craCursor;
     }
 
+    bool CanInput(InputAction.CallbackContext ctx, bool isOpen)
+    {
+        return ctx.performed && !_isPaused && _isOpen == isOpen;
+    }
+
     public void CursorUp(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || !_isOpen) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.CursorUp();
 
@@ -50,7 +55,7 @@ public class CursorManager : ObjectBase
 
     public void CursorDown(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || !_isOpen) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.CursorDown();
 
@@ -60,7 +65,7 @@ public class CursorManager : ObjectBase
 
     public void CursorRight(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || !_isOpen) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.CursorRight();
 
@@ -70,7 +75,7 @@ public class CursorManager : ObjectBase
 
     public void CursorLeft(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || !_isOpen) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.CursorLeft();
 
@@ -85,21 +90,21 @@ public class CursorManager : ObjectBase
 
     public void Interact(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_isOpen || _isPaused) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.Interact();
     }
 
     public void SubInteract(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !_isOpen || _isPaused) return;
+        if (!CanInput(ctx, true)) return;
 
         _currentCursor.SubInteract();
     }
 
     public void LMoveHotbar(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || _isOpen) return;
+        if (!CanInput(ctx, false)) return;
 
         if (_currentCursor is InventoryCursor inv) inv.CursorLeft();
 
@@ -109,7 +114,7 @@ public class CursorManager : ObjectBase
 
     public void RMoveHotbar(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _isPaused || _isOpen) return;
+        if (!CanInput(ctx, false)) return;
 
         if (_currentCursor is InventoryCursor inv) inv.CursorRight();
 
@@ -120,11 +125,11 @@ public class CursorManager : ObjectBase
     public void Mix(InputAction.CallbackContext ctx)
     {
         // íÜífèàóù
-        if (!ctx.performed ||
-            !_isOpen || _isInventory || _isPaused) return;
-        var vec = ctx.ReadValue<Vector2>();
+        if (!ctx.performed || !_isOpen || _isPaused) return;
+        if (_currentCursor is not CraftCursor cra) return;
 
         // ç¨Ç∫ÇÈä÷êîÇé¿çs
-        _craCursor.Mix(vec);
+        var vec = ctx.ReadValue<Vector2>();
+        cra.Mix(vec);
     }
 }
