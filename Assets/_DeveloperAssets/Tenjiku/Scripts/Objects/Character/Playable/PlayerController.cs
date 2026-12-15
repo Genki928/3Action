@@ -211,7 +211,7 @@ public class PlayerController : CharacterBase
                 _direction.z * range
             );
 
-            obj.SetAbility(vec, handItem.Ability);
+            obj.SetAbility(vec, handItem.Ability, potion.Material);
 
             _inventory.RemoveItem(
                 _inventoryManager.MainhandIndexOfSlot,

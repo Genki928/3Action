@@ -47,7 +47,7 @@ public class ItemStack
     public Item Item => _item;
     public int Count => _count;
     public List<ItemAbility> Ability => _ability;
-    public virtual Sprite Sprite => _sprite;
+    public virtual Sprite Sprite => _sprite ?? Item.Sprite;
     public int Value => _value;
 
     // --- ƒƒ“ƒo•Ï” ---

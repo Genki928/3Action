@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class PotionObj : MonoBehaviour
 {
@@ -15,10 +16,13 @@ public class PotionObj : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void SetAbility(Vector3 vec, List<ItemAbility> ability)
+    public void SetAbility(Vector3 vec, List<ItemAbility> ability, Material material)
     {
         _ability = ability;
         var rigidbody = GetComponent<Rigidbody>();
         rigidbody.linearVelocity = vec;
+
+        var meshRenderer = GetComponent<MeshRenderer>();
+        meshRenderer.material = material;
     }
 }

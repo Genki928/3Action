@@ -17,6 +17,8 @@ public class PotionItem : ItemStack
         }
     }
 
+    public Material Material => _image.Material;
+
     PotionImage _image;
 
     public PotionItem(Item item, int count) : base(item, count)
@@ -34,11 +36,9 @@ public class PotionItem : ItemStack
         if (_ability != null && _ability.Exists(x => x is AbilityAssetThrowRange))
         {
             _sprite = _image.SprashSprite;
-            Debug.Log(_sprite.name);
         }
         else
         {
-            Debug.Log("fail");
             _sprite = _image.Sprite;
         }
     }
