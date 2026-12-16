@@ -31,7 +31,6 @@ public class InventoryManager : ObjectBase
 
     // --- イベント --- //
     public event Action<bool> OnToggleCategory;
-    public event Action<Item> OnOpenUIItem;
 
     // --- メソッド --- //
     void Start()
@@ -59,16 +58,17 @@ public class InventoryManager : ObjectBase
         // カーソルの位置が外れてたら修正
         if (_isOpen)
         {
-            OnOpenUIItem?.Invoke(MainhandItem.Item);
+            _itemName.SetName(_player.Inventory?.Stack[0] ?? null);
+            _itemLore.SetLore(_player.Inventory?.Stack[0] ?? null);
         }
         else
         {
             _isInventory = true;
+            _cauldron.ReturnItem();
         }
         _player.SetDisplayOpen(_isOpen);
         _cursor.SetOpen(_isOpen);
         _cursor.SetCategory(_isInventory);
-
     }
 
     public void CategoryChange(InputAction.CallbackContext ctx)
