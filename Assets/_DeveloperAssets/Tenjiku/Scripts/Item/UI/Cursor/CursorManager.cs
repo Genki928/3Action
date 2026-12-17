@@ -130,4 +130,10 @@ public class CursorManager : ObjectBase
         var vec = ctx.ReadValue<Vector2>();
         cra.Mix(vec);
     }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+//        _craCursor.OnCraftItem += 
+    }
 }
