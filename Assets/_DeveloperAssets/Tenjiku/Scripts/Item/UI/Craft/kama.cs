@@ -5,7 +5,6 @@ using UnityEngine;
 public class Cauldron : MonoBehaviour
 {
     public bool IsMax => _items.Count >= 3;
-    public bool IsLack => _items.Count < 2;
     List<Item> _items = new();
     [SerializeField] Item returnItem;
     [SerializeField] List<CraftSlot> _slot = new();
@@ -25,6 +24,7 @@ public class Cauldron : MonoBehaviour
     float _AngleResetTimer = 0.0f;
 
     public event Action<List<Item>> OnReturnItem;
+    public event Action OnCraftItem;
 
     void Start()
     {

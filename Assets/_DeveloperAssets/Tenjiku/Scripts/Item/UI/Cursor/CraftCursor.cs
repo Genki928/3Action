@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 
 public class CraftCursor : CursorBase
 {
     [SerializeField] Cauldron _cauldron;
     CraftSlot _currentSlot;
+
+    public event Action OnCraftItem;
 
     void Update()
     {
@@ -52,13 +55,20 @@ public class CraftCursor : CursorBase
         _ui.Inventory.AddItem(stack);
     }
 
+    void CraftItem()
+    {
+        OnCraftItem?.Invoke();
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();
+        _cauldron.OnCraftItem += CraftItem;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
+        _cauldron.OnCraftItem -= CraftItem;
     }
 }

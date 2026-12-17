@@ -25,10 +25,8 @@ public class CursorManager : ObjectBase
     public void SetOpen(bool value)
     {
         _isOpen = value;
-        if (!_isOpen)
-        {
-            _currentCursor.UIClosed();
-        }
+        if (!_isOpen) _invCursor.UIClosed();
+        else _craCursor.UIClosed();
     }
 
     public void SetCategory(bool value)
