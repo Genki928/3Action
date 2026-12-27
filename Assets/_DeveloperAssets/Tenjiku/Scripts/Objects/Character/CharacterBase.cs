@@ -11,9 +11,10 @@ public class CharacterBase : ObjectBase
 
     // --- フィールド --- //
     protected Rigidbody _rigidbody;
-    protected MoveSpeed _moveSpeed = new(1);
+    protected MoveSpeed _moveSpeed;
     protected Health _health = new(1);
-    protected Power _power = new(1);
+    protected Power _power;
+    protected EffectHolder _effectHolder = new();
 
     protected Renderer _renderer;
 
@@ -48,6 +49,9 @@ public class CharacterBase : ObjectBase
     // --- メソッド --- //
     protected virtual void Start()
     {
+        _moveSpeed = new(_effectHolder, 1);
+        _power = new(_effectHolder, 1);
+
         _rigidbody = GetComponent<Rigidbody>();
         _renderer = GetComponent<Renderer>();
 
@@ -56,8 +60,8 @@ public class CharacterBase : ObjectBase
 
     protected virtual void Update()
     {
-        _moveSpeed.EffectUpdate(Time.deltaTime);
-        _power.EffectUpdate(Time.deltaTime);
+        _effectHolder.EffectUpdate(Time.deltaTime);
+
     }
 
     /// <summary>

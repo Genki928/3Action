@@ -7,8 +7,11 @@ public class Power : ModifierAttribute<int>
         {
             // 合計を取得
             int total = 0;
-            foreach (Effect ef in effects)
-                total += ef.Value;
+            foreach (var ef in _effectHolder.Effects)
+            {
+                if (ef is not PowerEffect power) continue;
+                total += power.Value;
+            }
 
             // 算出
             return _currentValue + total;
@@ -16,8 +19,12 @@ public class Power : ModifierAttribute<int>
     }
 
     // --- コンストラクタ --- //
-    public Power(int start)
-    {
-        _currentValue = start;
-    }
+    public Power(EffectHolder effectHolder, int start) =>
+        (_effectHolder, _currentValue) = (effectHolder, start);
+}
+
+public class PowerEffect : Effect<int>
+{
+    public PowerEffect(int value, float time) : base(value, time) =>
+        (Value, Time) = (value, time);
 }

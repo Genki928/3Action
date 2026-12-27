@@ -68,8 +68,9 @@ public class PlayerController : CharacterBase
         );
 
         // ステータス設定
-        _moveSpeed = new(MOVE_SPEED);
-        _power = new(GameData.power);
+        _moveSpeed = new(_effectHolder, MOVE_SPEED);
+        _power = new(_effectHolder, GameData.power);
+        _effectHolder.Effects.Add(new MoveSpeedEffect(100.0f, 3.0f));
 
         // 現在体力と最大体力を分けて設定
         _health = new(

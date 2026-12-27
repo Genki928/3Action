@@ -7,6 +7,6 @@ public class InteractAssetSpeedEffect : InteractAssetEffect
     string _name = "èrïq";
     public override void Interact(InteractContext ctx)
     {
-        ctx.character.MoveSpeed.AddEffect(new(_value, _time));
+        ctx.character.MoveSpeed.EffectHolder.Effects.Add(new MoveSpeedEffect(_value, _time));
     }
 }

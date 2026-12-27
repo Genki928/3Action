@@ -2,20 +2,12 @@ using System.Collections.Generic;
 
 public class ModifierAttribute<T> : Attribute<T>
 {
-    protected List<Effect> effects = new();
+    public EffectHolder EffectHolder => _effectHolder;
+    protected List<Effect> _effects = new();
+    protected EffectHolder _effectHolder;
 
     public void EffectUpdate(float deltaTime)
     {
-        effects.RemoveAll(ef => ef.RemoveTime(deltaTime));
-    }
-
-    public void AddEffect(Effect effect)
-    {
-        effects.Add(effect);
-    }
-
-    public void RemoveEffect(int id)
-    {
-        effects.RemoveAll(ef => ef.Id == id);
+        _effects.RemoveAll(ef => ef.RemoveTime(deltaTime));
     }
 }

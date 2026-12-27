@@ -8,6 +8,6 @@ public class InteractAssetPowerEffect : InteractAssetEffect
 
     public override void Interact(InteractContext ctx)
     {
-        ctx.character.Power.AddEffect(new(_value, _time));
+        ctx.character.Power.EffectHolder.Effects.Add(new PowerEffect(_value, _time));
     }
 }
